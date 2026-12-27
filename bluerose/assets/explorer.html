@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Blue Rose · UAP research atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172335;font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:root{--line:#dce2ea;--blue:#1752ce;--muted:#52657a}
+header,.row,nav,.controls,.switch,.legend,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line)}main,nav{width:min(1260px,94%);margin:auto}
+nav{min-height:68px;gap:25px}nav b{font-size:18px;letter-spacing:-.7px;margin-right:20px;display:flex;align-items:center;gap:10px}
+button,select,input{font:inherit;color:inherit;border:1px solid #ced7e3;background:white;border-radius:7px;cursor:pointer;padding:9px 13px;max-width:100%}
+button:hover,select:hover{border-color:#8197b6}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fb9d31}
+nav button,.link{font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;padding:9px 0}
+nav button.on,.link,a{color:var(--blue)}nav button.on{box-shadow:inset 0 -2px var(--blue);border-radius:0}
+a{text-decoration:none}a:hover{text-decoration:underline}
+.push{margin-left:auto}.spread{justify-content:space-between}main{padding:30px 0}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1.3px;font-weight:680}h2{font-size:17px;letter-spacing:-.4px;font-weight:650}
+p,small,footer{color:var(--muted)}small{font-size:12px}.eyebrow{font:600 11px ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
+.primary{background:var(--blue);color:white;border-color:transparent;font-weight:600}
+.controls{margin:21px 0 18px;gap:9px}.controls select,.controls input{font-size:13px;max-width:220px}.controls input{flex:1;min-width:160px}
+.controls select.active{background:#e6edff;border-color:#b2cbff;color:#123d9d}
+.grid{display:grid;grid-template-columns:1.53fr 1fr;gap:17px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0}
+.map{background:#101f36;color:white;overflow:hidden;border:none;display:flex;flex-direction:column;position:relative}
+.map small,.map p{color:#b5c8e4}.map h2{font-size:19px}.map svg{display:block;width:100%;max-height:440px;margin:auto;overflow:visible}
+.mapbox{flex:1;display:flex;margin:10px -4px;background:radial-gradient(ellipse,#1c3353,transparent 73%)}
+.map path{cursor:pointer;stroke:#142940;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.map path:hover,.map path.chosen{stroke:#fff;stroke-width:2.1}
+circle{cursor:pointer;stroke:#412e20;stroke-width:.9;fill:#ffb448;fill-opacity:.92}circle:hover{fill:#fff;stroke:#fff}
+.switch{border-radius:7px;background:#223754;padding:3px;gap:1px}.switch button{border:none;background:none;font-size:12px;color:#c8daf3;padding:6px 10px}.switch button.on{background:#edf3ff;color:#142c4c}
+.legend{gap:6px;font-size:12px;color:#bdcee4;margin-bottom:8px}.legend span{height:10px;width:29px;border-radius:2px}
+.stack{display:grid;grid-template-rows:auto 1fr;gap:17px}
+.year{display:flex;align-items:end;height:132px;margin:12px 0 4px;gap:4px;background:repeating-linear-gradient(to top,transparent 0 31px,#e9eef4 31px 32px);border-bottom:1px solid var(--line)}
+.year button{padding:0;flex:1;height:100%;border:none;background:none;position:relative;display:flex;justify-content:end;align-items:center;flex-direction:column;border-radius:0}
+.year i{width:90%;display:block;background:#4077dc;border-radius:3px 3px 0 0}.year button:hover i,.year button.on i{background:#0b318f}
+.year em{font:600 11px system-ui;margin-bottom:3px}.year label{position:absolute;bottom:-20px;color:var(--muted);font-size:11px;pointer-events:none}
+.bar{border:none;background:none;display:grid;grid-template-columns:82px 1fr 45px;text-align:left;padding:4px 0;font-size:13px;align-items:center;width:100%}
+.bar b{text-align:right;font-weight:600}.bar span{height:10px;background:#edf1f6;border-radius:3px}.bar i{display:block;height:100%;background:#3876df;border-radius:3px}
+.bar.on,.bar:hover{color:var(--blue);font-weight:bold}.bar.on i,.bar:hover i{background:#123d9d}.bars{margin:9px 0}
+#events{margin:28px 0 0;font-size:12px;color:var(--blue);background:#eef4ff;border:none;width:100%;font-weight:600}
+.table{margin-top:17px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin:13px 0}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid #e5e9f1;padding:11px 8px}th{color:var(--muted);font-size:12px;background:#f7f9fb;white-space:nowrap}
+td:first-child{white-space:nowrap}.flag{color:#a44500;font-size:12px}footer{font-size:12px;margin-top:18px}
+dialog{max-width:min(94%,620px);color:#182d46;border:0;border-radius:12px;padding:26px}dialog::backdrop{background:#0c223a99}
+dialog p{margin:14px 0}pre{white-space:pre-wrap;font-size:10px}
+#tip{display:none;position:fixed;pointer-events:none;background:#fff;color:#15263f;border:1px solid #ced7e3;padding:8px 12px;border-radius:7px;box-shadow:0 4px 16px #08193633;z-index:6;max-width:230px}
+.stats{margin:0 0 16px;gap:18px}.stats b{font-size:21px;margin-right:5px;letter-spacing:-.7px}.stats span{color:var(--muted);font-size:13px}
+.stats span b{color:#15263f}.stats .link{font-size:13px}.dot{color:#f5ae42}.bar:disabled{opacity:1;color:#6c7b90}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr;grid-template-rows:auto}nav{gap:14px}.controls select,.controls input{max-width:46%}}
+@media(max-width:625px){.stack{grid-template-columns:1fr}nav{gap:16px;padding:12px 0 6px}nav b{width:100%;margin:0}main{padding:19px 0}nav button{font-size:13px}nav small{display:none}.panel{padding:14px}.mapbox{min-height:210px}.controls{gap:6px}.controls select,.controls input{flex:1 1 44%;min-width:0;max-width:100%;padding:8px}.stats{gap:9px}.stats b{font-size:17px}.stats .push{margin:0}.year{gap:2px}.map .row{gap:8px}.table{padding:13px}.map h2{font-size:16px}h1{font-size:26px}header .push{margin-left:0}.legend span{width:20px}}
+</style></head>
+<body><header><nav>
+<b><svg width="37" height="37" viewBox="-24 -24 48 48" aria-hidden="true"><g fill="none" stroke="#1f5bdd" stroke-width="2"><path id="petal" d="M0 0C-23-10-5-30 5-17Q12-9 0 0Z"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></g><circle style="stroke:white;cursor:default;fill:#133998" r="5"/></svg>Project Blue Rose</b>
+<button id="faa" class="on">FAA reports</button><button id="lib">PDF library</button>
+<button class="push" id="guide">Methods &amp; sources</button><small>v0.2.0</small>
+</nav></header>
+<main>
+<div class="row spread"><div><div class="eyebrow">National Archives &nbsp; / &nbsp; Record Group 615</div>
+<h1 id="title"></h1><p id="intro"></p></div><button class="primary" id="download">↓ Export CSV</button></div>
+<div class="controls" id="filters"></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="grid" id="charts"></div>
+<section class="panel table"><div class="row spread"><h2 id="tableTitle"></h2><small>Open a record ID to inspect the source at NARA ↗</small></div>
+<div class="scroll"><table id="results"></table></div>
+<div class="row"><small id="paging"></small><button class="push" id="prev">Previous</button><button id="next">Next</button></div></section>
+<footer>Project Blue Rose · Independent analysis of U.S. National Archives metadata and documents. Counts represent records, not unique events. <a href="https://github.com/PMC6274/project-blue-rose">Code and data ↗</a></footer>
+</main><div id="tip"></div>
+<dialog id="methods"><div class="row spread"><h2>Reading the atlas</h2><button onclick="this.closest('dialog').close()">Close</button></div>
+<p>Each FAA row represents one report. Multiple documents may describe one event. Dates and areas come from NARA descriptions. Conflicts mark a different date in the title. Time coverage varies, so counts cannot measure incident rates.</p>
+<p>The state view uses the reported area, including Washington, DC. Missing or out-of-coverage areas stay in the table. Alaska and Hawaii are inset. The points view uses only Washington Operations Center forms. Both fields say “Latitude”. Treating the second as longitude is an inference. Markers are approximate report references, never verified object positions. Some fall offshore or outside the projection. Nearby points can overlap.</p>
+<p>Term counts include a PDF once per matching word group, including negated phrases such as “no radar return.” Terms overlap. They cannot confirm a detection, cause or shape. Click bars or states to filter. Each chart retains the other choices in its own dimension for comparison.</p>
+<p>The library includes all indexed PDFs. OCR runs on pages with little usable native text. Review flags indicate sparse text or low OCR confidence. State colors represent 0, 1–4, 5–9, 10–19, 20–29 and 30 or more reports. Scans, redactions and complex layouts may contain errors. The local research database has page text. This explorer includes metadata and derived fields only.</p>
+<p><a href="https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download">NARA electronic releases ↗</a> · <a href="https://github.com/topojson/us-atlas">US Atlas, Census 2017 ↗</a></p>
+<details><summary>Boundary license</summary><pre>__US_LICENSE__</pre></details>
+</dialog>
+<script>
+"use strict";
+const {docs,reports,terms,topo}=__PAYLOAD__;
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const unique=a=>[...new Set(a.filter(Boolean))].sort(),sum=(a,k)=>a.reduce((s,d)=>s+d[k],0);
+const byID=new Map(docs.map(d=>[d.naid,d]));
+const years=unique(reports.map(r=>r.reported_date?.slice(0,4)));
+const states=unique(topo.objects.states.geometries.map(g=>g.properties.name)), agencies=unique(docs.map(d=>d.agency));
+let library=false,layer="states",f={},page=0,selected=[];
+const pageSize=12;
+function group(rows,key){return rows.reduce((m,r)=>{const k=key(r);m[k]=(m[k]||0)+1;return m},{})}
+function matches(d,k){return library?d.terms.split('|').includes(k):d[k.toLowerCase()]}
+function filter(ignore){
+return (library?docs:reports).filter(d=>{
+ if(f.q&&!([d.naid,d.reported_area,byID.get(d.naid).title].join(" ").toLowerCase().includes(f.q.toLowerCase())))return false;
+ if(f.term&&ignore!=="term"&&!matches(d,f.term))return false;
+ if(library)return (!f.agency||ignore==="agency"||d.agency===f.agency)&&(!f.method||ignore==="method"||d[f.method]>0);
+ return (!f.year||ignore==="year"||d.reported_date?.startsWith(f.year))&&(!f.state||ignore==="state"||(d.state||"Unmapped")===f.state)&&(!f.form||f.form===d.form)&&(!f.date||f.date===d.date_check)&&(!f.day||f.day===d.reported_date)&&(!f.exclude||f.exclude!==d.reported_date);
+})}
+function set(key,value){f[key]=f[key]===value?"":value;if(key==="year"||key==="exclude")f.day="";render()}
+function select(k,title,values){return '<select aria-label="'+title+'" data-key="'+k+'" class="'+(f[k]?'active':'')+'"><option value="">'+title+'</option>'+values.map(a=>{let [v,l]=Array.isArray(a)?a:[a,a];return '<option value="'+esc(v)+'" '+(f[k]===v?'selected':'')+'>'+esc(l)+'</option>'}).join("")+'</select>'}
+function controls(){
+ $('filters').innerHTML=(library?
+ select("agency","All agencies",agencies)+select("method","All PDFs",[["ocr","Contains OCR"],["native","Has native text"],["review","Needs review"],["empty","Has empty pages"]]):
+ select("year","All years",years)+select("state","All states",[...states,"Unmapped"])+select("form","Both forms",["Skywatch","WOC"])+select("exclude","All days",[["2023-02-03","Exclude Feb 3, 2023"]])+select("date","All date checks",[["match","Matching dates"],["conflict","Date conflicts"]]))+
+ select("term","All terms",terms)+'<input id="search" type="search" aria-label="Search titles, areas or IDs" placeholder="Search title, area or ID" value="'+esc(f.q)+'"><button id="reset">Reset</button>';
+ document.querySelectorAll('select').forEach(s=>s.onchange=()=>set(s.dataset.key,s.value));
+ $('search').oninput=e=>{f.q=e.target.value;render(false)};
+ $('reset').onclick=()=>{f={};render()}
+}
+function bars(key,labels,count){
+ const max=Math.max(1,...labels.map(l=>count[l]||0));
+ return '<div class="bars">'+labels.map(l=>'<button class="bar '+(f[key]===l?'on':'')+'" data-filter="'+key+'" data-val="'+esc(l)+'"><strong style="font-weight:500">'+esc(l)+'</strong><span><i style="width:'+100*(count[l]||0)/max+'%"></i></span><b>'+fmt(count[l]||0)+'</b></button>').join("")+'</div>'
+}
+function termChart(){
+ let rows=filter("term");
+ const counts=Object.fromEntries(terms.map(t=>[t,rows.filter(d=>matches(d,t)).length]));
+ return '<div class="panel"><h2>Terms in the text</h2>'+bars("term",terms,counts)+'<small>One count per PDF per term. Mentions include denials.</small></div>'
+}
+function timeline(){
+ const counts=group(filter("year"),d=>d.reported_date?.slice(0,4)),max=Math.max(1,...Object.values(counts));
+ return '<div class="panel"><div class="row spread"><h2>Reports by year</h2><small>Reported date</small></div><div class="year">'+years.map((y,i)=>{
+ const n=counts[y]||0;return '<button data-filter="year" data-val="'+y+'" data-tip="'+y+' · '+n+' reports" aria-label="'+y+' · '+n+' reports" class="'+(f.year===y?'on':'')+'">'+(n===max?'<em>'+n+'</em>':'')+'<i style="height:'+(n?Math.max(3,100*n/max):0)+'px"></i><label>'+(i===0||i===5||i===10||i===years.length-1?y:'')+'</label></button>'
+ }).join("")+'</div><button id="events">'+(f.day?'Clear February 3 filter ×':'Explore the February 3, 2023 cluster →')+'</button></div>'
+}
+// Decode projected TopoJSON once. Arcs can be shared in reverse direction.
+const arcs=topo.arcs.map(line=>{
+ let x=0,y=0;return line.map(([dx,dy])=>{
+ x+=dx;y+=dy;return [x,y].map((n,i)=>(n*topo.transform.scale[i]+topo.transform.translate[i]).toFixed(1)).join(",")
+ })});
+function ring(a){return "M"+a.flatMap(i=>i<0?[...arcs[~i]].reverse():arcs[i]).join("L")+"Z"}
+const paths=topo.objects.states.geometries.map(g=>({name:g.properties.name,
+ path:(g.type==="Polygon"?[g.arcs]:g.arcs).flat().map(ring).join("")}));
+function project(r){
+ const lat=r.inferred_lat,lon=r.inferred_lon;
+ if(lat==null||lat<23)return null;
+ const ak=lat>50,rad=Math.PI/180;
+ const [p,q,rot,cx,cy]=ak?[55,65,154,-2,58.5]:[29.5,45.5,96,-.6,38.7];
+ const n=(Math.sin(p*rad)+Math.sin(q*rad))/2,C=1+Math.sin(p*rad)*Math.sin(q*rad);
+ function raw(x,y){const rho=Math.sqrt(C-2*n*Math.sin(y*rad))/n;
+ return [rho*Math.sin(n*x*rad),rho*Math.cos(n*x*rad)]}
+ const [x,y]=raw(lon+rot,lat),[x0,y0]=raw(cx,cy),k=ak?455:1300;
+ return [487.5+(x-x0)*k-(ak?399.1:0),305+(y-y0)*k+(ak?261.3:0)]
+}
+const colors=["#273f5f","#315b96","#397cdc","#47adf0","#67e0e1","#b6f7de"];
+function mapView(){
+ const mode=layer==="points",base=filter("state"),counts=group(base,d=>d.state);
+ const valid=selected.filter(d=>d.state).length;
+ const points=selected.filter(d=>project(d));
+ const regions=paths.map(({name,path})=>{
+ const n=counts[name]||0,color=mode?"#2c4669":colors[[0,1,5,10,20,30].filter(a=>n>=a).length-1];
+ return '<path data-tip="'+name+' · '+n+' reports" data-filter="state" data-val="'+name+'" class="'+(f.state===name?'chosen':'')+'" fill="'+color+'" opacity="'+(!f.state||f.state===name?1:.38)+'" d="'+path+'"/>'
+ }).join("");
+ const marks=!mode?"":points.map(d=>{
+ const [x,y]=project(d);
+ return '<circle cx="'+x+'" cy="'+y+'" r="5.5" data-tip="'+esc(d.reported_area)+' · '+d.reported_date+' · Inferred point" data-id="'+d.naid+'"/>'
+ }).join("");
+ return '<div class="panel map"><div class="row spread"><h2>'+(mode?'Inferred report points':'Reported areas')+'</h2><div class="switch"><button id="stateMode" class="'+(mode?'':'on')+'">States</button><button id="pointMode" class="'+(mode?'on':'')+'">Points</button></div></div>'+
+ '<div class="mapbox"><svg viewBox="-62 0 1035 623" role="img" aria-label="U.S. map of FAA reports">'+regions+marks+'</svg></div>'+
+ (mode?'<div class="legend"><strong class="dot">●</strong> '+points.length+' of '+selected.length+' reports plotted · WOC forms only</div><small>Both fields are labeled latitude. Longitude is inferred. Click a point to find its record.</small>':
+ '<div class="legend">0 '+colors.map(c=>'<span style="background:'+c+'"></span>').join("")+' 30+ reports <span style="width:auto;height:auto" class="push">'+valid+' mapped · '+(selected.length-valid)+' unmapped</span></div><small>Click a state to filter. Areas come from report descriptions.</small>')+'</div>'
+}
+function stat(n,label){return '<span><b>'+fmt(n)+'</b>'+label+'</span>'}
+function render(refresh=true){
+ page=0;$('tip').style.display='none';
+ if(refresh)controls();
+ const a=selected=filter();
+ $('title').textContent=library?"PDF library":"FAA report explorer";
+ $('intro').textContent=library?"Compare page coverage and text extraction across eight contributing agencies.":"Explore reported areas, dates and language across "+reports.length+" aviation records.";
+ $("faa").classList.toggle("on",!library);$("lib").classList.toggle("on",library);
+ $("stats").innerHTML=library?stat(a.length,'PDFs')+stat(sum(a,'pages'),'pages')+stat(sum(a,'native'),'native')+stat(sum(a,'ocr'),'OCR')+stat(sum(a,'empty'),'empty')+stat(sum(a,'review'),'flagged for review'):
+ stat(a.length,'reports')+stat(unique(a.map(d=>d.reported_date)).length,'report dates')+stat(a.filter(d=>d.state).length,'mapped by state')+stat(a.filter(d=>d.date_check==="conflict").length,'date conflicts')+(f.day?'<button id="clearDay" class="link">Feb 3, 2023 ×</button>':'');
+ if(library){
+ const counts=group(filter("agency"),d=>d.agency);
+ $('charts').innerHTML='<div class="panel"><h2>PDFs by agency</h2>'+bars("agency",agencies,counts)+'<small>Each bar counts files. One file can contain hundreds of pages.</small></div>'+termChart()
+ }else{
+ $('charts').innerHTML=mapView()+'<div class="stack">'+timeline()+termChart()+'</div>';
+ $('stateMode').onclick=()=>{layer="states";render()};
+ $('pointMode').onclick=()=>{layer="points";render()};
+ $('events').onclick=()=>{f=f.day?{}:{day:"2023-02-03"};render()};
+ if($("clearDay"))$("clearDay").onclick=()=>{f.day="";render()}
+ }
+ $('download').disabled=!a.length;
+ table()
+}
+function table(){
+ const total=selected.length,offset=page*pageSize;
+ const titles=library?["Agency","Document","Pages","Native","OCR","Empty","Review","Record ID"]:["Reported date","Reported area","Form","Terms in PDF","Date check","Record ID"];
+ $('tableTitle').textContent=library?"Document index":"Report index";
+ $('results').innerHTML='<thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join("")+'</tr></thead><tbody>'+selected.slice(offset,offset+pageSize).map(d=>{
+ const vals=library?[d.agency,d.title,d.pages,d.native,d.ocr,d.empty,d.review]:
+ [d.reported_date,d.reported_area||"Unknown",d.form,terms.filter(k=>matches(d,k)).join(", ")||"—",d.date_check];
+ return '<tr>'+vals.map(v=>'<td class="'+(v==="conflict"?"flag":"")+'">'+esc(v)+'</td>').join("")+'<td><a href="https://catalog.archives.gov/id/'+encodeURIComponent(d.naid)+'" rel="noopener" target="_blank">'+esc(d.naid)+' ↗</a></td></tr>'
+ }).join("")+'</tbody>';
+ $("paging").textContent=total?(offset+1)+'–'+Math.min(total,offset+pageSize)+' of '+total:'No matches. Try resetting your filters.';
+ $("prev").disabled=!page;$("next").disabled=offset+pageSize>=total;
+}
+$("prev").onclick=()=>{page--;table()};$("next").onclick=()=>{page++;table()};
+$("charts").onclick=e=>{
+ const t=e.target.closest("[data-filter],[data-id]");if(!t)return;
+ if(t.dataset.id){f.q=t.dataset.id;render();$('tableTitle').scrollIntoView({block:"center"})}
+ else set(t.dataset.filter,t.dataset.val)
+};
+$("charts").onpointermove=e=>{
+ const t=e.target.closest("[data-tip]"),tip=$('tip');
+ tip.style.display=t?"block":"none";if(!t)return;
+ tip.textContent=t.dataset.tip;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-5)+"px";tip.style.top=Math.min(innerHeight-tip.offsetHeight-5,e.clientY+14)+"px"
+};
+$("charts").onpointerleave=()=>$("tip").style.display="none";
+$("lib").onclick=()=>{library=true;f={};render()};$("faa").onclick=()=>{library=false;f={};render()};
+$("guide").onclick=()=>$("methods").showModal();
+$("download").onclick=()=>{
+ const keys=Object.keys(selected[0]);
+ function cell(v){let s=String(v??"");if(typeof v==="string"&&/^[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+ const csv=[keys.join(","),...selected.map(d=>keys.map(k=>cell(d[k])).join(","))].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ a.download=library?"blue-rose-pdfs.csv":"blue-rose-faa.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+render();
+</script></body></html>

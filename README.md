@@ -1,12 +1,30 @@
 # Project Blue Rose
 
-[Download v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [SQL examples](analysis.sql)
+[Offline dashboard](https://github.com/PMC6274/project-blue-rose/releases/download/v0.2.0/explorer.html) · [Research guide](RESEARCH.md) · [Catalog v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [SQL examples](analysis.sql)
 
 Explore U.S. government UAP records using cleaned tables, a local SQLite database and a selective Python downloader. No API keys or hosted services required.
 
 **718 catalog records · 721 indexed files · 9 electronic series**
 
 The first release covers the electronic records section of the [National Archives UAP bulk catalog](https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download). These counts measure archive coverage. Several reports can refer to one event. Records also include guidance, correspondence and annual reports.
+
+## Explore the PDF collection · v0.2.0
+
+[Download the research release](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.2.0). Save **explorer.html** and open it in a browser. The charts, maps, filters and CSV export work offline. Links to individual NARA records need a connection.
+
+- **FAA reports** covers 575 aviation records. Select a year, state or term, or compare the distribution with and without February 3, 2023.
+- **PDF library** covers 705 documents and 9,435 pages. Filter by agency, text extraction method and review status.
+- **Local full-text search** indexes native and OCR text with page citations. Full documents and transcripts stay on your machine.
+
+To rebuild in a Python 3.11+ virtual environment with SQLite FTS5, run the following commands. Allow at least 7 GB of disk space for the archives, PDFs and working files.
+
+```bash
+python -m pip install -e '.[research]'
+bluerose research --workers 4
+bluerose search '"radar return"' --limit 5
+```
+
+See the [methods and data dictionary](RESEARCH.md) for accuracy limits, file paths and examples.
 
 ## Start with the data
 
