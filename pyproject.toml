@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-blue-rose"
+version = "0.1.0"
+description = "Reproducible research tables for National Archives UAP electronic records"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31,<3"]
+license = {file = "LICENSE"}
+
+[project.scripts]
+bluerose = "bluerose.__main__:main"
+
+[tool.setuptools]
+packages = ["bluerose"]
