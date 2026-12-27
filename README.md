@@ -1,6 +1,6 @@
 # Project Blue Rose
 
-[Download v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [中文说明](README.zh-CN.md) · [SQL examples](analysis.sql)
+[Download v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [SQL examples](analysis.sql)
 
 Explore U.S. government UAP records using cleaned tables, a local SQLite database and a selective Python downloader. No API keys or hosted services required.
 
