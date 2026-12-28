@@ -1,10 +1,10 @@
-<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A smiling Grey peeking out from behind a blue rose">
+<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A Grey with half its face hidden by a blue rose">
 
 # Project Blue Rose
 
 The name *Blue Rose* came to the project's founder in a dream.
 
-A rose is familiar. Make it blue, and you look twice. That second look is where our UFO research begins. The Grey peeking out from behind the petals is a playful nod to the stories people tell about the unknown. The archive is where we check those stories, one page at a time.
+A rose is familiar. Make it blue, and you look twice. That second look is where our UFO research begins. Half hidden by the petals, the Grey represents the familiar image we bring to an unfamiliar sight. The archive is where we check those stories, one page at a time.
 
 **[Try a case study · The alien grave of Aurora, Texas](examples/aurora.md)**
 
