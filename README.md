@@ -1,8 +1,11 @@
-<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A Grey with its lower face hidden by a blue rose">
+<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A blue rose stamped across a Grey's face">
 
 # Project Blue Rose
 
-A blue rose is a symbol of the seemingly impossible. A strange light in the sky can stir that same sense of wonder. Project Blue Rose follows the trail from a UFO sighting to the records that might explain it.
+*They call it gazing at the sky,*<br>
+*I’ve always called it meeting someone’s eye.*<br>
+*Long before the first rose grew,*<br>
+*I kept a vase for one in blue.*
 
 **[Try a case study · The alien grave of Aurora, Texas](examples/aurora.md)**
 
@@ -85,6 +88,10 @@ Sync metadata before individual downloads. Use official ZIPs for complete FAA an
 Files live under `data/` by default. Use `bluerose --data PATH ...` to change it. Rerun a command to reuse SHA-256 checked local copies or resume partial transfers when the server supplies a strong ETag and byte ranges. Otherwise incomplete files restart. Use `--refresh` to revalidate downloads. Sync revalidates automatically. Up to three transfers run concurrently by default, configurable with `--workers 1` through `6`. Run one command at a time per data directory.
 
 The downloader records local hashes for change detection. They are not government signatures. Source exports can change. Compare source hashes against the published snapshot before interpreting differences. On Linux verify all downloaded release assets together with `sha256sum -c SHA256SUMS`.
+
+## Logo
+
+Run `python tools/generate_logo.py` to regenerate [the SVG logo](bluerose/assets/blue-rose.svg). The [generator](tools/generate_logo.py) draws the portrait, rose, lettering and ink texture using only the Python standard library.
 
 ## Credits
 
