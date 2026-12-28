@@ -7,6 +7,8 @@
 *Long before the first rose grew,*<br>
 *I kept a vase for one in blue.*
 
+**[Open the interactive atlas](https://pmc6274.github.io/project-blue-rose/)** · [FAA reports](https://pmc6274.github.io/project-blue-rose/#faa) · [PDF library](https://pmc6274.github.io/project-blue-rose/#library)
+
 **[Try a case study · The alien grave of Aurora, Texas](examples/aurora.md)**
 
 [Offline dashboard](https://github.com/PMC6274/project-blue-rose/releases/download/v0.2.0/explorer.html) · [Research guide](RESEARCH.md) · [Catalog v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [SQL examples](analysis.sql)
@@ -19,11 +21,14 @@ The first release covers the electronic records section of the [National Archive
 
 ## Explore the PDF collection · v0.2.0
 
-[Download the research release](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.2.0). Save **explorer.html** and open it in a browser. The charts, maps, filters and CSV export work offline. Links to individual NARA records need a connection.
+[Explore in your browser](https://pmc6274.github.io/project-blue-rose/) or [download the research release](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.2.0). Save **explorer.html** and open it in a browser. The charts, maps, filters and CSV export work offline. Links to individual NARA records need a connection.
 
+- **World map** links 582 of 705 PDFs to 20 countries and areas. Filter by region, agency or term, check the evidence and export the matching rows. The map shows document coverage. A place in a file may be mentioned in passing. [How regions are assigned](RESEARCH.md#world-map)
 - **FAA reports** covers 575 aviation records. Select a year, state or term, or compare the distribution with and without February 3, 2023.
 - **PDF library** covers 705 documents and 9,435 pages. Filter by agency, text extraction method and review status.
 - **Local full-text search** indexes native and OCR text with page citations. Full documents and transcripts stay on your machine.
+
+The atlas uses NARA electronic records. [PURSUE](https://www.war.gov/ufo/) is a separate publishing channel and has not been imported. Two documents can discuss the same event.
 
 To rebuild in a Python 3.11+ virtual environment with SQLite FTS5, run the following commands. Allow at least 7 GB of disk space for the archives, PDFs and working files.
 
@@ -91,7 +96,7 @@ The downloader records local hashes for change detection. They are not governmen
 
 ## Logo
 
-Run `python tools/generate_logo.py` to regenerate [the SVG logo](bluerose/assets/blue-rose.svg). The [generator](tools/generate_logo.py) draws the portrait, rose, lettering and ink texture using only the Python standard library.
+Run `python tools/generate_logo.py` to regenerate the [black-background logo](bluerose/assets/blue-rose.svg) and [transparent web logo](bluerose/assets/blue-rose-web.svg). The [generator](tools/generate_logo.py) draws the portrait, rose, lettering and ink texture using only the Python standard library.
 
 ## Credits
 

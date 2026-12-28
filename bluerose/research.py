@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .catalog import SERIES, load
 from .corpus import BUNDLES, REV, body_words
+from .geography import indexed_documents
 from .release import digest
 
 ASSETS = Path(__file__).parent / "assets"
@@ -167,13 +168,22 @@ def generate(data, manifest, records):
 def dashboard(path, docs, reports):
     html = (ASSETS / "explorer.html").read_text(encoding="utf-8")
     payload = json.dumps(
-        {"docs": docs, "reports": reports, "terms": list(TERMS), "topo": TOPO},
+        {
+            "docs": indexed_documents(docs, reports),
+            "reports": reports,
+            "terms": list(TERMS),
+            "topo": TOPO,
+            "world": json.loads((ASSETS / "world.json").read_text()),
+        },
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", "\\u003c")
-    logo = base64.b64encode((ASSETS / "blue-rose.svg").read_bytes()).decode("ascii")
+    logo = base64.b64encode((ASSETS / "blue-rose-web.svg").read_bytes()).decode("ascii")
     html = html.replace("__LOGO__", logo)
     html = html.replace("__US_LICENSE__", (ASSETS / "US-ATLAS-LICENSE").read_text())
+    html = html.replace(
+        "__WORLD_LICENSE__", (ASSETS / "WORLD-ATLAS-LICENSE").read_text()
+    )
     path.write_text(
         html.replace("__PAYLOAD__", payload), encoding="utf-8", newline="\n"
     )

@@ -89,7 +89,12 @@ def grain() -> str:
     )
 
 
-def render() -> str:
+def render(*, transparent=False) -> str:
+    background = (
+        ""
+        if transparent
+        else '<rect x="-524" y="-524" width="1048" height="1048" fill="#000"/>'
+    )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1048" height="1048"
      viewBox="-524 -524 1048 1048" role="img" aria-labelledby="title">
 <title id="title">Project Blue Rose — a blue rose stamped across a Grey's face</title>
@@ -100,7 +105,7 @@ def render() -> str:
   </pattern>
   <mask id="ink"><rect x="-524" y="-524" width="1048" height="1048" fill="url(#grain)"/></mask>
 </defs>
-<rect x="-524" y="-524" width="1048" height="1048" fill="#000"/>
+{background}
 <g id="portrait" transform="translate(0 {LIFT - 41})">
   <path fill="#dfded9" d="{HEAD}"/>
   <path d="{EYE}"/>
@@ -125,3 +130,6 @@ def render() -> str:
 
 if __name__ == "__main__":
     OUTPUT.write_text(render(), encoding="utf-8", newline="\n")
+    OUTPUT.with_name("blue-rose-web.svg").write_text(
+        render(transparent=True), encoding="utf-8", newline="\n"
+    )
