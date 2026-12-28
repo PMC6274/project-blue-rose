@@ -45,7 +45,19 @@ def main(argv=None):
     get.add_argument("--limit", type=int)
     get.add_argument("--refresh", action="store_true")
     get.add_argument("--dry-run", action="store_true")
+    raw = sub.add_parser(
+        "download-all", help="Download and verify all NARA and PURSUE originals"
+    )
+    raw.add_argument("--workers", type=int, choices=range(1, 7), default=3)
+    raw.add_argument("--dry-run", action="store_true")
+    raw.add_argument(
+        "--verify-only", action="store_true", help="Check files offline without writing"
+    )
     args = parser.parse_args(argv)
+    if args.command == "download-all":
+        from .raw import run
+
+        return run(args.data, args.workers, args.dry_run, args.verify_only)
     if args.command == "search":
         from .search import search
 

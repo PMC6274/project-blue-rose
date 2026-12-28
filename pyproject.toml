@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "project-blue-rose"
-version = "0.3.0"
+version = "0.4.0"
 description = "Reproducible research tables for National Archives UAP electronic records"
 requires-python = ">=3.11"
 dependencies = ["requests>=2.31,<3"]
 license = {file = "LICENSE"}
 
 [project.optional-dependencies]
+media = ["faster-whisper==1.2.1"]
 research = ["pypdfium2>=5,<6", "pillow>=11", "tesserocr>=2.9,<3"]
 
 [tool.setuptools.package-data]
