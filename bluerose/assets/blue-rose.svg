@@ -1,45 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="logo-title">
-<title id="logo-title">Project Blue Rose — a blue rose conceals half the face of a Grey</title>
-<defs>
-<linearGradient id="cheek" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#92b2cd"/><stop offset="1" stop-color="#344e75"/></linearGradient>
-<linearGradient id="face" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#e0eff7"/><stop offset="1" stop-color="#7795b4"/></linearGradient>
-<linearGradient id="iris" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#16345b"/><stop offset="1" stop-color="#040f27"/></linearGradient>
-<linearGradient id="leaf" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#3467ac"/><stop offset="1" stop-color="#0a2c68"/></linearGradient>
-<linearGradient id="outer" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#2962c5"/><stop offset="1" stop-color="#0a245b"/></linearGradient>
-<linearGradient id="crown" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#78bfff"/><stop offset="1" stop-color="#2354ad"/></linearGradient>
-<linearGradient id="base" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#174690"/><stop offset="1" stop-color="#081e50"/></linearGradient>
-<linearGradient id="fold" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#3a80ec"/><stop offset="1" stop-color="#103375"/></linearGradient>
-<linearGradient id="rim" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#61acff"/><stop offset="1" stop-color="#1945a2"/></linearGradient>
-<linearGradient id="front" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#316ede"/><stop offset="1" stop-color="#0b2b76"/></linearGradient>
-<linearGradient id="back" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#4384e9"/><stop offset="1" stop-color="#123583"/></linearGradient>
-<linearGradient id="core" x1="15%" y1="0%" x2="80%" y2="100%"><stop stop-color="#316fd8"/><stop offset="1" stop-color="#0d2865"/></linearGradient>
-</defs>
-<circle cx="128" cy="128" r="126" fill="#061738"/>
-<!-- Half portrait in moonlight -->
-<path d="M136 29C72 22 25 58 29 120C31 152 59 175 83 206Q102 230 127 229L170 127Z" fill="url(#cheek)"/>
-<path d="M127 30C70 26 28 67 34 121Q37 136 47 145Q62 161 79 174Q94 186 101 206L124 222L126 171Z" fill="url(#face)"/>
-<path d="M40 110Q46 49 113 33Q63 31 40 88Z" fill="#eff9ff"/>
-<path d="M45 117C54 99 107 108 107 153C82 166 47 145 45 117Z" fill="url(#iris)"/>
-<path d="M50 118C62 108 90 114 100 137Q76 116 50 118Z" fill="#456991"/>
-<path d="M55 119Q61 113 73 117Q63 122 55 119Z" fill="#c2e5ff"/>
-<path d="M115 167Q107 175 116 174Z" fill="#48658c"/>
-<path d="M98 185Q108 191 124 190L124 193Q106 194 98 185Z" fill="#324e75"/>
-<!-- The stem and two folded leaves -->
-<g stroke="#061738" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
-<path fill="#365fa5" d="M128 230V119L145 133Z"/>
-<path fill="url(#leaf)" d="M134 217Q135 167 206 162Q197 208 134 217Z"/>
-<path fill="none" d="M134 217Q161 190 177 184"/>
-<!-- Outer petals -->
-<path fill="url(#outer)" d="M127 164Q104 143 111 116Q91 82 116 60Q121 27 149 31Q182 12 201 48Q238 52 228 96Q245 120 213 139Q196 168 161 159Q146 171 127 164Z"/>
-<path fill="url(#crown)" d="M116 60Q121 27 149 31Q177 16 190 42Q161 37 147 60Q129 54 116 60Z"/>
-<path fill="url(#base)" d="M111 116Q124 145 174 126L199 104Q219 97 228 96Q245 123 213 139Q189 149 165 149Q147 171 127 164Q104 143 111 116Z"/>
-<path fill="url(#fold)" d="M127 164Q165 163 179 118Q200 78 222 78Q227 109 204 131Q178 168 127 164Z"/>
-<path fill="url(#rim)" d="M116 60Q146 44 179 81Q193 104 179 118Q180 99 145 93Q122 89 116 60Z"/>
-<path fill="url(#front)" d="M111 116Q105 89 126 80Q132 91 152 95Q171 106 169 130Q126 146 111 116Z"/>
-<path fill="url(#back)" d="M146 59Q164 34 201 48Q215 60 204 91L179 118Q189 81 146 59Z"/>
-<path fill="url(#core)" d="M134 83Q146 56 175 62Q203 69 182 105Q171 114 154 98Q137 96 134 83Z"/>
-<path fill="none" d="M150 93Q139 72 166 73Q190 75 178 92Q167 101 160 86L167 84"/>
-</g>
-<path fill="#b2dbff" d="M122 54Q127 34 151 34Q132 39 122 54Z"/>
-<path fill="#84baff" d="M120 62Q136 52 154 65Q137 58 120 62Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Project Blue Rose — a Grey and a rose share one silhouette</title>
+  <path fill="#061632" d="M128 241C111 241 83 213 50 171C29 145 17 122 17 93C17 41 65 12 128 12C158 12 184 19 204 34L230 40L235 68C248 98 236 136 210 168C179 207 144 241 128 241Z"/>
+  <path fill="#b7cee3" d="M123 23C66 24 28 50 28 94C28 137 89 209 123 229Z"/>
+  <path fill="#061632" d="M43 103Q98 104 111 158Q56 161 43 103ZM94 181Q107 188 125 186V191Q106 192 94 181Z"/>
+  <path fill="#397aed" d="M133 23Q173 23 197 41Q159 42 133 74Z"/>
+  <path fill="#1c51bb" d="M219 48Q230 71 218 101Q203 65 156 66Q180 45 219 48Z"/>
+  <path fill="#528ff5" d="M133 88Q153 62 182 80Q155 80 148 111Q136 103 133 88Z"/>
+  <path fill="#275fcf" d="M158 117C159 88 197 77 200 107Q182 92 172 110L186 110Q178 124 158 117Z"/>
+  <path fill="#1746a8" d="M133 106Q172 148 207 112Q191 150 133 157Z"/>
+  <path fill="#164596" d="M133 167Q203 160 230 100Q223 150 133 229Z"/>
 </svg>
