@@ -102,6 +102,39 @@ def records(check=True):
         )
 
 
+def write_inventory(dest):
+    by_path = {}
+    for d in json.loads(RECORDS.read_bytes()):
+        if d["kind"] != "PDF":
+            continue
+        name = (
+            "files/" + d["agency"] + "/" + d["file_id"].removesuffix(".pdf")
+            if d["source"] == "NARA"
+            else "pursue/pdf/" + d["sha256"]
+        )
+        by_path[name + ".pdf"] = d
+    media = dict(metadata())
+    with dest.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(
+            ["path", "source", "agency", "title", "record_url", "bytes", "sha256"]
+        )
+        for item in json.loads(MANIFEST.read_bytes()):
+            path = item["path"]
+            d = by_path[path] if path.endswith(".pdf") else media[Path(path).stem]
+            writer.writerow(
+                [
+                    path,
+                    d["source"],
+                    d["agency"],
+                    d["title"],
+                    d["url"],
+                    item["bytes"],
+                    item["sha256"],
+                ]
+            )
+
+
 def build():
     rows = list(records())
     if len(rows) != 201:
@@ -112,13 +145,14 @@ def build():
     )
     shutil.copy(OUT / "media.json", "docs/media.json")
     shutil.copy(MANIFEST, OUT)
+    write_inventory(OUT / "inventory.csv")
     with (OUT / "transcripts.csv").open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "start_seconds", "end_seconds", "text"])
         for d in rows:
             writer.writerows([d["id"], *seg] for seg in d["segments"])
     with (OUT / "SHA256SUMS").open("w") as f:
-        for name in ["media.json", "transcripts.csv", "raw.json"]:
+        for name in ["media.json", "transcripts.csv", "raw.json", "inventory.csv"]:
             print(digest(OUT / name), name, sep="  ", file=f)
     print(Counter(d["status"] for d in rows), sum(len(d["segments"]) for d in rows))
 

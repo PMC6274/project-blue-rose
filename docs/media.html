@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media &amp; search · Project Blue Rose</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#172335;font:15px/1.5 system-ui,sans-serif;--blue:#174fbc;--line:#dce2ea;--muted:#52657a}
+header,article,aside{background:white;border-bottom:1px solid var(--line)}
+nav,main{width:min(1260px,94%);margin:auto}
+nav,nav a,.filters,.bar,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{gap:24px;min-height:68px;font-weight:600;font-size:14px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{color:inherit;font-size:18px;font-weight:700;letter-spacing:-.7px}
+nav strong{color:var(--blue);border-bottom:2px solid;padding:9px 0}
+main{padding:28px 0}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1.3px}
+h2{font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+p,small,.bar{color:var(--muted)}
+button,input,select{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #cdd7e5;border-radius:8px;padding:10px 14px}
+input{flex:1;min-width:180px;cursor:text}
+button:hover,.chosen{background:#edf4ff;color:#134399}
+.filters{margin:18px 0 10px}
+.bar{justify-content:space-between;font-size:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(300px,36%) 1fr;gap:18px;align-items:start}
+article,aside{border-radius:13px;border:1px solid var(--line);min-width:0}
+article{padding:20px}
+aside{max-height:76vh;overflow:auto}
+aside button,.cue{display:block;width:100%;border:0;border-radius:0;white-space:normal;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+aside button{padding:15px 18px;font-weight:600}
+aside small{display:block;margin-bottom:4px;font-weight:500}
+.chosen{box-shadow:inset 3px 0 var(--blue)}
+video,audio,.photo{width:100%;display:block;margin:14px auto;max-height:49vh;border-radius:8px;object-fit:contain}
+video,.photo{background:#0c1421}
+.cue{display:flex;gap:16px;padding:10px 6px}
+time{font:14px/1.7 monospace;color:var(--blue)}
+#cues{max-height:40vh;overflow:auto}
+.playing{background:#e5efff}
+mark{background:#ffe694;color:#142439}
+#hits{margin:14px 0;color:var(--muted)}
+aside p{padding:18px}
+@media(max-width:740px){nav{gap:12px;padding:8px 0}.brand{width:100%}.grid{grid-template-columns:1fr}aside{max-height:30vh}article{padding:14px}.filters{gap:6px}input{flex-basis:100%}main{padding-top:16px}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="./"><img src="rose.svg" alt="" width="45" height="45">Project Blue Rose</a>
+<a href="./">World map</a><a href="./#faa">FAA reports</a><a href="./#library">PDF library</a><strong>Media &amp; search</strong></nav></header>
+<main>
+<h1>Media &amp; full-text search</h1>
+<p>Search English transcripts, titles and PDF pages. Try <a href="?q=radar">radar</a>, <a href="?q=Apollo">Apollo</a> or <a href="?q=flying+saucers">flying saucers</a>.</p>
+<div class="filters">
+<input id="q" type="search" placeholder="Search the archive…" aria-label="Search the archive">
+<select id="kind" aria-label="Format"><option value="">All formats</option><option>Video</option><option>Audio</option><option>Image</option><option>PDF</option><option value="Transcribed">With transcripts</option></select>
+<select id="source" aria-label="Collection"><option value="">Both collections</option><option>PURSUE</option><option>NARA</option></select>
+<button id="reset">Reset</button>
+</div>
+<div class="bar"><span role="status" id="count">Loading media…</span><a href="https://github.com/PMC6274/project-blue-rose/releases/tag/v0.4.0">Download data ↗</a></div>
+<div class="grid"><aside aria-label="Results" id="list"></aside><article id="detail" aria-label="Selected record">Choose a result to preview.</article></div>
+<p style="margin-top:18px"><small>v0.4.0 · Previews are compressed. Check machine transcripts and OCR against the source. Image search covers metadata. PDF search matches whole English words (2–32 letters) and years (1800–2099) on the same page. <a href="https://github.com/PMC6274/project-blue-rose/blob/main/MEDIA.md">Methods ↗</a></small></p>
+</main>
+<script src="media.js"></script>
+</body></html>

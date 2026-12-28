@@ -76,3 +76,26 @@ class MediaTests(unittest.TestCase):
 
         rows = [[i, i + 1, "Echo"] for i in range(4)] + [[4, 5, "OK"]]
         self.assertEqual(clean_segments("abc", rows, 5), ([[4, 5, "OK"]], [[0, 4]]))
+
+    def test_published_media(self):
+        from bluerose.release import digest
+
+        site = MANIFEST.parents[2] / "docs"
+        rows = json.loads((site / "media.json").read_bytes())
+        self.assertEqual(len(rows), 201)
+        self.assertEqual(len({d["id"] for d in rows}), 201)
+        hashes = {
+            Path(item["path"]).stem: item["sha256"]
+            for item in json.loads(MANIFEST.read_bytes())
+        }
+        self.assertEqual(sum(len(d["segments"]) for d in rows), 3018)
+        for row in rows:
+            self.assertEqual(hashes[row["id"]], row["sha256"])
+            self.assertEqual(digest(site / row["preview"]), row["preview_sha256"])
+            for start, end, text in row["segments"]:
+                self.assertTrue(0 <= start < end <= row["duration"])
+                self.assertTrue(text.strip())
+        index = json.loads((site / "pages.json").read_bytes())
+        self.assertEqual(len(index["docs"]), 1108)
+        self.assertEqual(sum(d["pages"] for d in index["docs"]), 24112)
+        self.assertTrue(index["words"]["radar"])

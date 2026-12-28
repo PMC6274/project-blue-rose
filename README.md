@@ -15,6 +15,18 @@
 
 Explore U.S. government UAP records using cleaned tables, a local SQLite database and a selective Python downloader. No API keys or hosted services required.
 
+## Media and full-text search · v0.4.0
+
+[Browse media](https://pmc6274.github.io/project-blue-rose/media.html) · [Search for radar](https://pmc6274.github.io/project-blue-rose/media.html?q=radar) · [Download transcripts](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.4.0) · [Installation and methods](MEDIA.md)
+
+Preview 150 videos, 30 images and 21 audio files. Select a transcript timestamp to listen or search 24,112 PDF pages by keyword. Transcripts and OCR are automated and may contain errors.
+
+To download all 1,322 original files with the installed CLI, allow 36 GB and run the following command. Rerun it to verify existing files and fetch missing ones.
+
+```bash
+bluerose --data ./data download-all
+```
+
 ## Combined atlas · v0.3.0
 
 [Download the cleaned dataset](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.3.0) · [How we matched records](PURSUE.md)
