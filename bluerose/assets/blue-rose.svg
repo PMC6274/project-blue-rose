@@ -9,7 +9,7 @@
 <path d="M50 118C62 108 90 114 100 137Q76 116 50 118Z" fill="#456991"/>
 <path d="M60 117Q70 115 78 120Q70 121 60 117" fill="#b4d6f3"/>
 <path d="M115 167Q107 175 116 174Z" fill="#48658c"/>
-<path d="M98 190Q110 187 124 189L124 192Q110 191 98 190Z" fill="#324e75"/>
+<path d="M98 185Q108 191 124 190L124 193Q106 194 98 185Z" fill="#324e75"/>
 <!-- The stem and two folded leaves -->
 <g stroke="#061738" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#365fa5" d="M128 230V119L145 133Z"/>
