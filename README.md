@@ -1,6 +1,6 @@
-<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A blue rose stamped across a Grey's face">
-
 # Project Blue Rose
+
+<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A blue rose stamped across a Grey's face">
 
 *They call it gazing at the sky,*<br>
 *I’ve always called it meeting someone’s eye.*<br>
