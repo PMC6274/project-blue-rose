@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from bluerose import catalog
 from bluerose.corpus import BUNDLES, pdf_name
-from bluerose.pursue import PDF_BASE, assets
+from bluerose.pursue import assets, key, read_csv
 from bluerose.release import digest
 from tools.media_fetch import FILES, ROOT, discovery
 
@@ -39,11 +39,25 @@ def build():
                 add(path, catalog.bundle_url(series), member)
             else:
                 add(path, r["url"])
+    official = {
+        key(r["PDF | Image Link"]): r["PDF | Image Link"].strip()
+        for r in read_csv(DATA / "pursue/index.csv")
+        if r["Type"].strip() in ("IMG", "PDF")
+    }
+    links = {
+        d["sha256"]: official[key(d["source_url"])]
+        for d in assets(DATA / "pursue")
+        if d["kind"] in ("pdf", "image")
+    }
+    if not all(
+        url.startswith("https://www.war.gov/medialink/") for url in links.values()
+    ):
+        raise ValueError("Non-official link")
     for d in assets(DATA / "pursue"):
         if d["kind"] == "pdf":
             add(
                 DATA / "pursue/pdf" / (d["sha256"] + ".pdf"),
-                PDF_BASE + "/" + d["id"] + ".pdf",
+                links[d["sha256"]],
                 sha=d["sha256"],
             )
     for uid, url, ext, *_ in discovery():
@@ -56,7 +70,11 @@ def build():
                 item["sha256"],
             )
         else:
-            add(FILES / (uid + ext), item["url"], sha=item["sha256"])
+            add(
+                FILES / (uid + ext),
+                links.get(item["sha256"], item["url"]),
+                sha=item["sha256"],
+            )
     bundles = {}
     for row in rows:
         if row["member"]:

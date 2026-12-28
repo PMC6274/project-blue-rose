@@ -15,6 +15,17 @@
 
 Explore U.S. government UAP records using cleaned tables, a local SQLite database and a selective Python downloader. No API keys or hosted services required.
 
+## Incremental downloads · v0.4.1
+
+[Install the CLI and check for updates](UPDATES.md) · [Download the wheel](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.4.1)
+
+After the initial download, check the official NARA and PURSUE catalogs, then retrieve new files. Identical bytes share a single stored copy. Earlier versions are preserved.
+
+```bash
+bluerose --data ./data update --check
+bluerose --data ./data update
+```
+
 ## Media and full-text search · v0.4.0
 
 [Browse media](https://pmc6274.github.io/project-blue-rose/media.html) · [Search for radar](https://pmc6274.github.io/project-blue-rose/media.html?q=radar) · [Download transcripts](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.4.0) · [Installation and methods](MEDIA.md)

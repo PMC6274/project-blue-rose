@@ -4,6 +4,8 @@
 
 ## Download every original
 
+For live checks and official downloads use the [v0.4.1 CLI](UPDATES.md). The instructions below reproduce the historical v0.4.0 release using the original mirror links.
+
 Use Python 3.11 or later. The wheel contains the CLI and a frozen list of 1,322 files. No Git clone or speech model is needed for downloading.
 
 ```bash

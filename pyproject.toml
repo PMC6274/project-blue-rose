@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "project-blue-rose"
-version = "0.4.0"
+version = "0.4.1"
 description = "Reproducible research tables for National Archives UAP electronic records"
 requires-python = ">=3.11"
 dependencies = ["requests>=2.31,<3"]

@@ -53,7 +53,18 @@ def main(argv=None):
     raw.add_argument(
         "--verify-only", action="store_true", help="Check files offline without writing"
     )
+    live = sub.add_parser(
+        "update", help="Check live UAP catalogs and store new originals"
+    )
+    live.add_argument(
+        "--dry-run", "--check", action="store_true", help="Read metadata only"
+    )
+    live.add_argument("--source", choices=["all", "war", "nara"], default="all")
     args = parser.parse_args(argv)
+    if args.command == "update":
+        from . import update
+
+        return update.run(args.data, args.source, args.dry_run)
     if args.command == "download-all":
         from .raw import run
 
