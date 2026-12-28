@@ -1,10 +1,8 @@
-<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A Grey with half its face hidden by a blue rose">
+<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A Grey with its lower face hidden by a blue rose">
 
 # Project Blue Rose
 
-The name *Blue Rose* came to the project's founder in a dream.
-
-A rose is familiar. Make it blue, and you look twice. That second look is where our UFO research begins. Half hidden by the petals, the Grey represents the familiar image we bring to an unfamiliar sight. The archive is where we check those stories, one page at a time.
+A blue rose is a symbol of the seemingly impossible. A strange light in the sky can stir that same sense of wonder. Project Blue Rose follows the trail from a UFO sighting to the records that might explain it.
 
 **[Try a case study · The alien grave of Aurora, Texas](examples/aurora.md)**
 
