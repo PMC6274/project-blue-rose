@@ -168,7 +168,8 @@ let globalView=false,library=false,layer="states",f={},page=0,selected=[];
 const pageSize=12;
 function group(rows,key){return rows.reduce((m,r)=>{const k=key(r);m[k]=(m[k]||0)+1;return m},{})}
 function matches(d,k){return library?d.terms.split('|').includes(k):d[k.toLowerCase()]}
-function filter(ignore){
+function filter(ignore,filters=f){
+ const f=filters;
 const rows=(library?docs:reports).filter(d=>{
  if(library){
   if(!globalView && d.kind!=="PDF")return false;
@@ -203,7 +204,7 @@ function select(k,title,values){return '<select aria-label="'+title+'" data-key=
 function controls(){
  const geography=globalView?
  select("region","All regions",[...regions,"Unassigned"])+
- select("scope","All coverage",[["mapped","Mapped PDFs"],["outside","Outside 50 states & DC"]]):"";
+ select("scope","All coverage",[["mapped","Mapped records"],["outside","Outside 50 states & DC"]]):"";
  const dataset=library&&combined?
  select("source","Both sources",["NARA","PURSUE"])+
  select("count","Deduplicated",[["all","All source rows"],["linked","Linked versions"],["events","Possible same event"]])+
@@ -291,7 +292,7 @@ function worldMap(){
   return '<circle '+target(name)+' cx="'+x+'" cy="'+y+'" r="5"/>';
  }).join("");
  const legend=palette.map((c,i)=>'<span style="background:'+c+'"></span>'+["0","1","2–4","5–9","10+ records"][i]).join("");
- return '<div class="panel map world"><div class="row spread"><h2>Document coverage</h2>'+
+ return '<div class="panel map world"><div class="row spread"><h2>Record coverage</h2>'+
   '<div class="switch"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div></div>'+
   '<div class="mapbox"><svg id="globe" viewBox="0 0 1080 540" role="img" aria-label="Records by region. Use the region menu to filter by keyboard.">'+shapes+markers+'</svg></div>'+
   '<div class="readout">'+(f.region?esc(f.region)+" · "+selected.length+(selected.length===1?" record":" records"):"Choose a region to filter records")+'</div>'+
@@ -360,7 +361,7 @@ function mapView(){
 }
 function stat(n,label){return '<span><b>'+fmt(n)+'</b>'+label+'</span>'}
 function breakdown(key,title,labels){
- const counts=group(filter(key),d=>d[key]);
+ const counts=Object.fromEntries(labels.map(label=>[label,filter(null,{...f,[key]:label}).length]));
  return '<div class="panel"><h2>'+title+'</h2>'+bars(key,labels,counts)+'</div>';
 }
 function agencyChart(){
@@ -377,12 +378,12 @@ function render(refresh=true){
  $("world").classList.toggle("on",globalView);
  $("origin").textContent=!library?"NARA · FAA reports":combined?"NARA  /  PURSUE 01–09":"National Archives";
  const mapped=a.filter(d=>d.region).length;
- $("stats").innerHTML=globalView?stat(a.length,"records")+stat(a.filter(d=>d.kind==="PDF").length,"PDFs")+stat(mapped,"mapped")+stat(unique(a.map(d=>d.region)).length,"regions")+stat(a.length-mapped,"unassigned")+stat(sum(a,"pages"),"pages"):library?stat(a.length,'PDFs')+stat(sum(a,'pages'),'pages')+stat(sum(a,'native'),'native')+stat(sum(a,'ocr'),'OCR')+stat(sum(a,'empty'),'empty')+stat(sum(a,'review'),'flagged for review'):
+ $("stats").innerHTML=globalView?stat(a.length,"records")+stat(a.filter(d=>d.kind==="PDF").length,"PDFs")+stat(mapped,"mapped")+stat(unique(a.map(d=>d.region)).length,unique(a.map(d=>d.region)).length===1?"region":"regions")+stat(a.length-mapped,"unassigned")+stat(sum(a,"pages"),"pages"):library?stat(a.length,'PDFs')+stat(sum(a,'pages'),'pages')+stat(sum(a,'native'),'native')+stat(sum(a,'ocr'),'OCR')+stat(sum(a,'empty'),'empty')+stat(sum(a,'review'),'flagged for review'):
  stat(a.length,'reports')+stat(unique(a.map(d=>d.reported_date)).length,'report dates')+stat(a.filter(d=>d.state).length,'mapped by state')+stat(a.filter(d=>d.date_check==="conflict").length,'date conflicts')+(f.day?'<button id="clearDay" class="link">Feb 3, 2023 ×</button>':'');
  if(library && combined){
   const original=selected;
   if(!f.count){
-   f.count="all";const removed=filter().length-original.length;f.count="";
+   const removed=filter(null,{...f,count:"all"}).length-original.length;
    $("stats").innerHTML+=stat(removed,"duplicate rows grouped");
   }
  }
