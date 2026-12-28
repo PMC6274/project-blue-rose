@@ -26,7 +26,7 @@ def read_table(path, labels, numeric, coordinates=()):
     return rows
 
 
-def build(source, destination):
+def tables(source):
     docs = read_table(
         source / "documents.csv",
         ["file_id", "naid", "agency", "sha256", "title", "terms"],
@@ -55,9 +55,21 @@ def build(source, destination):
         != {d["naid"] for d in docs if d["agency"] == "FAA"}
     ):
         raise ValueError("Inconsistent document and FAA tables")
-    destination.mkdir(parents=True, exist_ok=True)
-    (destination / ".nojekyll").touch()
-    dashboard(destination / "index.html", docs, reports)
+    return docs, reports
+
+
+def build(source, destination):
+    import json
+
+    from bluerose.combined import publish_site
+
+    docs, reports = tables(source)
+    combined = ROOT / "datasets/v0.3.0/records.json"
+    if combined.exists():
+        publish_site(destination, json.loads(combined.read_bytes()), reports)
+    else:
+        destination.mkdir(parents=True, exist_ok=True)
+        dashboard(destination / "index.html", docs, reports)
 
 
 if __name__ == "__main__":

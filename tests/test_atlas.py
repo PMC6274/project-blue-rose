@@ -44,10 +44,43 @@ class AtlasTests(unittest.TestCase):
             0
         ]
         self.assertEqual(len(payload["reports"]), 575)
-        self.assertEqual(len(payload["docs"]), 705)
-        self.assertEqual(sum(d["pages"] for d in payload["docs"]), 9435)
+        self.assertEqual(len(payload["docs"]), 1307)
+        self.assertEqual(sum(d["pages"] for d in payload["docs"]), 24179)
         self.assertTrue(all("text" not in d for d in payload["docs"]))
         mapped = [d for d in payload["docs"] if d["region"]]
-        self.assertEqual(len(mapped), 582)
-        self.assertEqual(len({d["region"] for d in mapped}), 20)
+        self.assertEqual(len(mapped), 936)
+        self.assertEqual(len({d["region"] for d in mapped}), 38)
         self.assertTrue(all(d["evidence"] for d in mapped))
+
+        rows = payload["docs"]
+        unique = [r for r in rows if r["primary"]]
+        self.assertEqual(len({r["canonical"] for r in unique}), 1293)
+        self.assertEqual(len(unique), 1293)
+        self.assertEqual(sum(bool(r["region"]) for r in unique), 929)
+        self.assertEqual(sum(r["kind"] == "PDF" for r in unique), 1108)
+        self.assertEqual(len({r["sha256"] for r in rows if r["kind"] == "PDF"}), 1121)
+        self.assertEqual(sum(r["source"] == "PURSUE" for r in rows), 602)
+        self.assertEqual(sum(bool(r["event_candidate"]) for r in rows), 6)
+        self.assertEqual(
+            sum(r["source"] == "PURSUE" and r["canonical"].isdigit() for r in rows), 5
+        )
+        self.assertTrue(
+            all(r["pages"] == r["native"] + r["ocr"] + r["empty"] for r in rows)
+        )
+        self.assertEqual(len({r["url"] for r in rows if r["kind"] == "Video"}), 136)
+        self.assertTrue(all(r["url"].startswith("https://") for r in rows))
+
+    def test_pursue_locations(self):
+        from bluerose.combined import region
+
+        self.assertEqual(region("Georgia"), "Georgia")
+        self.assertEqual(region("Washington, D.C."), "United States")
+        self.assertEqual(region("Bahia, Brazil"), "Brazil")
+        for area in [
+            "CENTCOM",
+            "Moon",
+            "Atlantic Ocean",
+            "Northeastern U.S.; Afghanistan",
+            "",
+        ]:
+            self.assertEqual(region(area), "")

@@ -71,22 +71,26 @@ nav b img{width:53px;height:53px}
 @media(max-width:1060px){nav{gap:14px}nav small{display:none}nav b{margin-right:auto}}
 @media(max-width:840px){nav{padding:12px 0 6px;gap:6px 16px}nav b{width:100%}nav b img{width:42px;height:42px}}
 @media(max-width:625px){.world .mapbox{min-height:0}nav{gap:1px 15px}nav #lib{margin-right:14%}.world .legend{font-size:11px}.world .switch button{padding:6px}.world .row{gap:6px}}
+.controls select{flex:1 1 137px;max-width:190px}
+td:last-child{min-width:102px}
+td details{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:625px){.controls select{max-width:100%}}
 </style></head>
 <body><header><nav>
 <b><img src="data:image/svg+xml;base64,__LOGO__" alt="" width="45" height="45">Project Blue Rose</b>
 <button id="world">World map</button><button id="faa">FAA reports</button><button id="lib">PDF library</button>
-<button id="case" class="push">Aurora case</button><button id="guide">Methods &amp; sources</button><small>Data v0.2.0</small>
+<button id="case" class="push">Aurora case</button><button id="guide">Methods &amp; sources</button><small>v0.3.0</small>
 </nav></header>
 <main>
-<div class="row spread"><div><div class="eyebrow">National Archives &nbsp; / &nbsp; Record Group 615</div>
+<div class="row spread"><div><div class="eyebrow"><span id="origin">National Archives · PURSUE</span></div>
 <h1 id="title"></h1><p id="intro"></p></div><button class="primary" id="download">↓ Export CSV</button></div>
 <div class="controls" id="filters"></div>
 <div class="stats" id="stats" aria-live="polite"></div>
 <div class="grid" id="charts"></div>
-<section class="panel table"><div class="row spread"><h2 id="tableTitle"></h2><small>Open a record ID to inspect the source at NARA ↗</small></div>
+<section class="panel table"><div class="row spread"><h2 id="tableTitle"></h2><small>Open a source link to inspect the record ↗</small></div>
 <div class="scroll"><table id="results"></table></div>
 <div class="row"><small id="paging"></small><button class="push" id="prev">Previous</button><button id="next">Next</button></div></section>
-<footer><p id="scope">Source coverage · <a href="https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download">NARA electronic records</a> only. The separate <a href="https://www.war.gov/ufo/">PURSUE collection ↗</a> has not been imported.</p><br>Project Blue Rose · Independent analysis of U.S. National Archives metadata and documents. Counts represent records, not unique events. <a href="https://github.com/PMC6274/project-blue-rose">Code and data ↗</a></footer>
+<footer><p id="scope">Source coverage · <a href="https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download">NARA electronic records</a> · <a href="https://www.war.gov/ufo/">PURSUE collection ↗</a> · <a href="https://github.com/PMC6274/project-blue-rose/releases/tag/v0.3.0">Data &amp; checksums ↗</a></p><br>Project Blue Rose · Independent archive research. Counts represent records, not unique events. <a href="https://github.com/PMC6274/project-blue-rose">Code and data ↗</a></footer>
 </main><div id="tip"></div>
 <dialog id="aurora">
 <div class="row spread"><div class="eyebrow">Case study · Aurora, Texas</div><button onclick="this.closest('dialog').close()">Close</button></div>
@@ -101,8 +105,10 @@ nav b img{width:53px;height:53px}
 <p><a href="https://github.com/PMC6274/project-blue-rose/blob/main/examples/aurora.md">Read the page-by-page review and rerun the queries ↗</a></p>
 </dialog>
 <dialog id="methods"><div class="row spread"><h2>Reading the atlas</h2><button onclick="this.closest('dialog').close()">Close</button></div>
-<p>Each FAA row represents one report. Multiple documents may describe one event. Dates and areas come from NARA descriptions. Conflicts mark a different date in the title. Time coverage varies, so counts cannot measure incident rates.</p>
-<p>The world map groups PDFs by a single documented country or area. For FAA records it uses the reported area. For other files it uses selected subject references in titles or on cited pages. A cable may mention a country without reporting an event there. See the Evidence column and the original PDF before drawing conclusions. Unassigned files include ambiguous, offshore and unreviewed records.</p>
+<p id="sources">PURSUE releases 01–09 come from the <a href="https://pursueufotracker.com/uap-data-csv">mirrored war.gov catalog</a>. We checked 416 PDFs against the mirror manifest. Media entries link to their sources. The map uses the release location field where a single country or territory is identifiable.</p>
+<p>Deduplicated counts keep one matching row per group after filtering. NARA comes first. Select All source rows to see each version or Linked versions to compare copies. We group matching file hashes, reviewed report editions and shared DVIDS targets. “Possible same event” shows three reviewed pairs of different FAA forms with matching dates and narrative details. Related events and uncertain text matches stay separate. Release bars refer to publication batches, not sighting dates.</p>
+<p>The FAA tab retains the original 575 NARA rows for historical comparisons, including possible copies. Each row represents one report. Multiple documents may describe one event. Dates and areas come from NARA descriptions. Conflicts mark a different date in the title. Time coverage varies, so counts cannot measure incident rates.</p>
+<p>The world map groups records by a single documented country or area. For NARA FAA records it uses the reported area. For other files it uses selected subject references in titles or on cited pages. A cable may mention a country without reporting an event there. See the Evidence column and the original PDF before drawing conclusions. Unassigned files include ambiguous, offshore and unreviewed records.</p>
 <p>Modern boundaries are for orientation. Puerto Rico is shown separately. Small circles help select narrow regions, including Turks and Caicos, omitted at this map scale. They do not mark sightings. The map keeps other regions visible for comparison when one is selected.</p>
 <p>The state view uses the reported area, including Washington, DC. Missing or out-of-coverage areas stay in the table. Alaska and Hawaii are inset. The points view uses only Washington Operations Center forms. Both fields say “Latitude”. Treating the second as longitude is an inference. Markers are approximate report references, never verified object positions. Some fall offshore or outside the projection. Nearby points can overlap.</p>
 <p>Term counts include a PDF once per matching word group, including negated phrases such as “no radar return.” Terms overlap. They cannot confirm a detection, cause or shape. Click bars or states to filter. Each chart retains the other choices in its own dimension for comparison.</p>
@@ -117,25 +123,53 @@ const {docs,reports,terms,topo,world}=__PAYLOAD__;
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const unique=a=>[...new Set(a.filter(Boolean))].sort(),sum=(a,k)=>a.reduce((s,d)=>s+d[k],0);
+const combined=docs.some(d=>d.source==="PURSUE");
+for(const d of docs){
+ d.source??="NARA";d.kind??="PDF";d.canonical??=d.naid;d.copies??=1;
+ d.url??="https://catalog.archives.gov/id/"+d.naid;
+}
+if(!combined){
+ $("scope").textContent="NARA electronic records only";
+ $("sources").hidden=true;
+}
+const batches=unique(docs.map(d=>d.release));
 const byID=new Map(docs.map(d=>[d.naid,d]));
 const years=unique(reports.map(r=>r.reported_date?.slice(0,4)));
 const states=unique(topo.objects.states.geometries.map(g=>g.properties.name)), agencies=unique(docs.map(d=>d.agency));
 const regions=unique(docs.map(d=>d.region));
-const worldRows=[...docs].sort((a,b)=>Number(!a.region)-Number(!b.region)||a.region.localeCompare(b.region,"en"));
+
 let globalView=false,library=false,layer="states",f={},page=0,selected=[];
 const pageSize=12;
 function group(rows,key){return rows.reduce((m,r)=>{const k=key(r);m[k]=(m[k]||0)+1;return m},{})}
 function matches(d,k){return library?d.terms.split('|').includes(k):d[k.toLowerCase()]}
 function filter(ignore){
-return (globalView?worldRows:library?docs:reports).filter(d=>{
+const rows=(library?docs:reports).filter(d=>{
+ if(library){
+  if(!globalView && d.kind!=="PDF")return false;
+  if(f.source && f.source!==d.source)return false;
+  if(f.kind && ignore!=="kind" && f.kind!==d.kind)return false;
+  if(f.release && ignore!=="release" && f.release!==d.release)return false;
+  if(f.count==="linked" && d.copies<2)return false;
+  if(f.count==="events" && !d.event_candidate)return false;
+ }
  if(globalView && f.region && ignore!=="region" && (d.region||"Unassigned")!==f.region)return false;
  if(globalView && f.scope && (f.scope==="mapped"?!d.region:!d.region||d.region==="United States"))return false;
- if(f.q&&!([d.naid,d.reported_area,byID.get(d.naid).title,globalView?d.region:"",globalView?d.evidence:""].join(" ").toLowerCase().includes(f.q.toLowerCase())))return false;
+ if(f.q&&!([d.naid,d.reported_area,d.related,d.incident_date,d.reason,byID.get(d.naid).title,globalView?d.region:"",globalView?d.evidence:""].join(" ").toLowerCase().includes(f.q.toLowerCase())))return false;
  if(f.term&&ignore!=="term"&&!matches(d,f.term))return false;
  if(library)return (!f.agency||ignore==="agency"||d.agency===f.agency)&&(!f.method||ignore==="method"||d[f.method]>0);
  return (!f.year||ignore==="year"||d.reported_date?.startsWith(f.year))&&(!f.state||ignore==="state"||(d.state||"Unmapped")===f.state)&&(!f.form||f.form===d.form)&&(!f.date||f.date===d.date_check)&&(!f.day||f.day===d.reported_date)&&(!f.exclude||f.exclude!==d.reported_date);
-})}
+});
+ if(!library)return rows;
+ const seen=new Set();
+ const chosen=f.count?rows:rows.filter(d=>{
+  if(seen.has(d.canonical))return false;
+  seen.add(d.canonical);return true;
+ });
+ return globalView?chosen.sort((a,b)=>Number(!a.region)-Number(!b.region)||a.region.localeCompare(b.region,"en")):chosen;
+}
 function set(key,value){
+ if(key==="source" && value==="NARA")f.release="";
+ if(key==="release" && value && f.source==="NARA")f.source="";
  if(key==="scope")f.region="";
  if(key==="region"&&(value==="Unassigned"||(value==="United States"&&f.scope==="outside")))f.scope="";
  f[key]=f[key]===value?"":value;if(key==="year"||key==="exclude")f.day="";render()}
@@ -144,8 +178,13 @@ function controls(){
  const geography=globalView?
  select("region","All regions",[...regions,"Unassigned"])+
  select("scope","All coverage",[["mapped","Mapped PDFs"],["outside","Outside 50 states & DC"]]):"";
- $('filters').innerHTML=geography+(library?
- select("agency","All agencies",agencies)+select("method","All PDFs",[["ocr","Contains OCR"],["native","Has native text"],["review","Needs review"],["empty","Has empty pages"]]):
+ const dataset=library&&combined?
+ select("source","Both sources",["NARA","PURSUE"])+
+ select("count","Deduplicated",[["all","All source rows"],["linked","Linked versions"],["events","Possible same event"]])+
+ (globalView?select("kind","All formats",["PDF","Image","Audio","Video"]):"")+
+ select("release","All batches",batches):"";
+ $('filters').innerHTML=dataset+geography+(library?
+ select("agency","All agencies",agencies)+select("method","Text extraction",[["ocr","Contains OCR"],["native","Has native text"],["review","Needs review"],["empty","Has empty pages"]]):
  select("year","All years",years)+select("state","All states",[...states,"Unmapped"])+select("form","Both forms",["Skywatch","WOC"])+select("exclude","All days",[["2023-02-03","Exclude Feb 3, 2023"]])+select("date","All date checks",[["match","Matching dates"],["conflict","Date conflicts"]]))+
  select("term","All terms",terms)+'<input id="search" type="search" aria-label="Search titles, areas or IDs" placeholder="Search title, area or ID" value="'+esc(f.q)+'"><button id="reset">Reset</button>';
  document.querySelectorAll('select').forEach(s=>s.onchange=()=>set(s.dataset.key,s.value));
@@ -206,14 +245,14 @@ const projectWorld=(lon,lat)=>[(180+lon)*3,(90-lat)*3];
 const countries=decode(world,"countries",projectWorld);
 const palette=["#274260","#448be6","#54c6e3","#92f2ce","#ffbc62"];
 const handles={"Puerto Rico":[-66.5,18.2],"Turks and Caicos Islands":[-71.8,21.7],
- "Bahamas":[-77.5,25.2],"Kuwait":[47.6,29.4],"Georgia":[43.4,42.2],"Tunisia":[9.5,34],"Togo":[1,8.3]};
+ "Bahamas":[-77.5,25.2],"Kuwait":[47.6,29.4],"Georgia":[43.4,42.2],"Guam":[144.8,13.45],"Djibouti":[42.6,11.8],"Netherlands":[5.4,52.2],"Tunisia":[9.5,34],"Togo":[1,8.3]};
 let zoom=1,center=[540,270];
 function worldMap(){
  const counts=group(filter("region"),d=>d.region);
  function target(name){
   const n=counts[name]||0;
   const color=palette[n>=10?4:n>=5?3:n>=2?2:n?1:0];
-  const tip=esc(name)+" · "+n+(n===1?" PDF":" PDFs");
+  const tip=esc(name)+" · "+n+(n===1?" record":" records");
   const active=n?' data-filter="region" data-val="'+esc(name)+'"':'';
   return 'data-tip="'+tip+'"'+active+' fill="'+color+'" class="'+(f.region===name?"chosen":"")+'" opacity="'+(f.region&&name!==f.region ? .52 : 1)+'"';
  }
@@ -225,11 +264,11 @@ function worldMap(){
   const [x,y]=projectWorld(...coords);
   return '<circle '+target(name)+' cx="'+x+'" cy="'+y+'" r="5"/>';
  }).join("");
- const legend=palette.map((c,i)=>'<span style="background:'+c+'"></span>'+["0","1","2–4","5–9","10+ PDFs"][i]).join("");
+ const legend=palette.map((c,i)=>'<span style="background:'+c+'"></span>'+["0","1","2–4","5–9","10+ records"][i]).join("");
  return '<div class="panel map world"><div class="row spread"><h2>Document coverage</h2>'+
   '<div class="switch"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div></div>'+
-  '<div class="mapbox"><svg id="globe" viewBox="0 0 1080 540" role="img" aria-label="PDFs by region. Use the region menu to filter by keyboard.">'+shapes+markers+'</svg></div>'+
-  '<div class="readout">'+(f.region?esc(f.region)+" · "+selected.length+(selected.length===1?" PDF":" PDFs"):"Choose a region to filter the document index")+'</div>'+
+  '<div class="mapbox"><svg id="globe" viewBox="0 0 1080 540" role="img" aria-label="Records by region. Use the region menu to filter by keyboard.">'+shapes+markers+'</svg></div>'+
+  '<div class="readout">'+(f.region?esc(f.region)+" · "+selected.length+(selected.length===1?" record":" records"):"Choose a region to filter records")+'</div>'+
   '<div class="legend">'+legend+'</div><small>Areas refer to subjects or reported locations. Dots select small regions. Zoom in and drag to move the map.</small></div>';
 }
 function bindWorld(){
@@ -294,6 +333,10 @@ function mapView(){
  '<div class="legend">0 '+colors.map(c=>'<span style="background:'+c+'"></span>').join("")+' 30+ reports <span style="width:auto;height:auto" class="push">'+valid+' mapped · '+(selected.length-valid)+' unmapped</span></div><small>Click a state to filter. Areas come from report descriptions.</small>')+'</div>'
 }
 function stat(n,label){return '<span><b>'+fmt(n)+'</b>'+label+'</span>'}
+function breakdown(key,title,labels){
+ const counts=group(filter(key),d=>d[key]);
+ return '<div class="panel"><h2>'+title+'</h2>'+bars(key,labels,counts)+'</div>';
+}
 function agencyChart(){
  const counts=group(filter("agency"),d=>d.agency);
  return '<div class="panel"><h2>PDFs by agency</h2>'+bars("agency",agencies,counts)+'<small>Select an agency to filter documents.</small></div>';
@@ -303,14 +346,22 @@ function render(refresh=true){
  if(refresh)controls();
  const a=selected=filter();
  $('title').textContent=globalView?"World map":library?"PDF library":"FAA report explorer";
- $('intro').textContent=globalView?"Explore places named in the archive. Counts represent documents, not confirmed sightings.":library?"Compare page coverage and text extraction across eight contributing agencies.":"Explore reported areas, dates and language across "+reports.length+" aviation records.";
+ $('intro').textContent=globalView?"Filter by source, release or format. Regions describe records, not confirmed sightings.":library?"Compare text extraction, page coverage and terms across the selected documents.":"Explore reported areas, dates and language across "+reports.length+" aviation records.";
  $("faa").classList.toggle("on",!library);$("lib").classList.toggle("on",library&&!globalView);
  $("world").classList.toggle("on",globalView);
+ $("origin").textContent=!library?"NARA · FAA reports":combined?"NARA  /  PURSUE 01–09":"National Archives";
  const mapped=a.filter(d=>d.region).length;
- $("stats").innerHTML=globalView?stat(a.length,"PDFs")+stat(mapped,"mapped")+stat(unique(a.map(d=>d.region)).length,"regions")+stat(a.length-mapped,"unassigned")+stat(sum(a,"pages"),"pages"):library?stat(a.length,'PDFs')+stat(sum(a,'pages'),'pages')+stat(sum(a,'native'),'native')+stat(sum(a,'ocr'),'OCR')+stat(sum(a,'empty'),'empty')+stat(sum(a,'review'),'flagged for review'):
+ $("stats").innerHTML=globalView?stat(a.length,"records")+stat(a.filter(d=>d.kind==="PDF").length,"PDFs")+stat(mapped,"mapped")+stat(unique(a.map(d=>d.region)).length,"regions")+stat(a.length-mapped,"unassigned")+stat(sum(a,"pages"),"pages"):library?stat(a.length,'PDFs')+stat(sum(a,'pages'),'pages')+stat(sum(a,'native'),'native')+stat(sum(a,'ocr'),'OCR')+stat(sum(a,'empty'),'empty')+stat(sum(a,'review'),'flagged for review'):
  stat(a.length,'reports')+stat(unique(a.map(d=>d.reported_date)).length,'report dates')+stat(a.filter(d=>d.state).length,'mapped by state')+stat(a.filter(d=>d.date_check==="conflict").length,'date conflicts')+(f.day?'<button id="clearDay" class="link">Feb 3, 2023 ×</button>':'');
+ if(library && combined){
+  const original=selected;
+  if(!f.count){
+   f.count="all";const removed=filter().length-original.length;f.count="";
+   $("stats").innerHTML+=stat(removed,"duplicate rows grouped");
+  }
+ }
  if(globalView){
-  $('charts').innerHTML=worldMap()+'<div class="stack">'+agencyChart()+termChart()+'</div>';
+  $('charts').innerHTML=worldMap()+'<div class="stack">'+(combined?breakdown("kind","Records by format",["PDF","Video","Image","Audio"])+breakdown("release","PURSUE releases",batches):agencyChart()+termChart())+'</div>';
   bindWorld();
  }else if(library){
   $('charts').innerHTML=agencyChart()+termChart();
@@ -326,12 +377,15 @@ function render(refresh=true){
 }
 function table(){
  const total=selected.length,offset=page*pageSize;
- const titles=globalView?["Region","Evidence","Agency","Document","Pages","Record ID"]:library?["Agency","Document","Pages","Native","OCR","Empty","Review","Record ID"]:["Reported date","Reported area","Form","Terms in PDF","Date check","Record ID"];
- $('tableTitle').textContent=library?"Document index":"Report index";
+ const titles=globalView?["Region","Evidence","Agency","Title","Format","Incident date","Release","Source"]:library?["Agency","Document","Pages","Native","OCR","Empty","Review","Source"]:["Reported date","Reported area","Form","Terms in PDF","Date check","Record ID"];
+ $('tableTitle').textContent=library?(globalView?"Record index":"Document index"):"Report index";
  $('results').innerHTML='<thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join("")+'</tr></thead><tbody>'+selected.slice(offset,offset+pageSize).map(d=>{
- const vals=globalView?[d.region||"Unassigned",d.evidence,d.agency,d.title,d.pages]:library?[d.agency,d.title,d.pages,d.native,d.ocr,d.empty,d.review]:
+ const vals=globalView?[d.region||"Unassigned",d.evidence,d.agency,d.title,d.kind,d.incident_date||"—",d.release||"—"]:library?[d.agency,d.title,d.pages,d.native,d.ocr,d.empty,d.review]:
  [d.reported_date,d.reported_area||"Unknown",d.form,terms.filter(k=>matches(d,k)).join(", ")||"—",d.date_check];
- return '<tr>'+vals.map(v=>'<td class="'+(v==="conflict"?"flag":"")+'">'+esc(v)+'</td>').join("")+'<td><a href="https://catalog.archives.gov/id/'+encodeURIComponent(d.naid)+'" rel="noopener" target="_blank">'+esc(d.naid)+' ↗</a></td></tr>'
+ const link=library?d:byID.get(d.naid);
+ const source='<a href="'+esc(link.url)+'" rel="noopener" target="_blank">'+(link.source==="NARA"?esc(link.naid):"PURSUE")+' ↗</a>';
+ const related=library&&link.event_candidate?'<br><a href="'+esc(byID.get(link.event_candidate).url)+'" target="_blank" rel="noopener">Possible same event ↗</a>':library&&link.copies>1?'<details><summary>'+link.copies+' versions</summary>'+esc(link.reason)+'<br>'+link.related.split(" | ").map(id=>'<a target="_blank" rel="noopener" href="'+esc(byID.get(id).url)+'">'+esc(id)+' ↗</a>').join("<br>")+'</details>':"";
+ return '<tr>'+vals.map(v=>'<td class="'+(v==="conflict"?"flag":"")+'">'+esc(v)+'</td>').join("")+'<td>'+source+related+'</td></tr>'
  }).join("")+'</tbody>';
  $("paging").textContent=total?(offset+1)+'–'+Math.min(total,offset+pageSize)+' of '+total:'No matches. Try resetting your filters.';
  $("prev").disabled=!page;$("next").disabled=offset+pageSize>=total;
@@ -361,7 +415,7 @@ window.addEventListener("hashchange",navigate);
 $("case").onclick=()=>$("aurora").showModal();
 $("guide").onclick=()=>$("methods").showModal();
 $("download").onclick=()=>{
- const keys=Object.keys(selected[0]).filter(k=>globalView||!["region","evidence"].includes(k));
+ const keys=Object.keys(selected[0]);
  function cell(v){let s=String(v??"");if(typeof v==="string"&&/^[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
  const csv=[keys.join(","),...selected.map(d=>keys.map(k=>cell(d[k])).join(","))].join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));

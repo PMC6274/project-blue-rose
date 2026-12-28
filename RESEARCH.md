@@ -1,4 +1,6 @@
-# Project Blue Rose research atlas · v0.2.0
+# NARA research atlas · v0.2.0
+
+[Combined v0.3.0 coverage and methods](PURSUE.md)
 
 [Download the offline explorer](https://github.com/PMC6274/project-blue-rose/releases/download/v0.2.0/explorer.html) · [NARA source index](https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download) · [Original metadata guide](DATASET.md)
 
@@ -21,13 +23,13 @@ Missouri's lead in this snapshot depends on that day. Reporting practices and mu
 
 ## World map
 
-[Open the live atlas](https://pmc6274.github.io/project-blue-rose/). Its 705 PDF records and 575 FAA reports come from the v0.2.0 tables. The FAA reports are a subset of the PDFs. The original downloadable HTML predates the world view.
+[Open the live atlas](https://pmc6274.github.io/project-blue-rose/). Its original 705 NARA PDF records and 575 FAA reports come from the v0.2.0 tables. The FAA reports are a subset of the PDFs. The original downloadable HTML predates the world view.
 
 The [region index](bluerose/geography.py) assigns at most one country or area to a PDF. For FAA files it uses the reported area. Puerto Rico is separate from the 50 states and DC. Empty fields, offshore descriptions and the conflicting “Cockburn Town, Bahamas” label remain unassigned. For other files we manually select a geographic subject from the title or a specific page. The world table and CSV include the supporting evidence. For example, the [Dushanbe cable](https://catalog.archives.gov/id/651228911) describes flight over Kazakhstan on page 2. The map uses Kazakhstan.
 
 This initial review locates 582 PDFs in 20 regions. The other 123 include unreviewed files. Counts measure archive coverage. No location or event is verified by its appearance on this map. Contemporary [World Atlas 2.0.2](https://github.com/topojson/world-atlas) boundaries use Natural Earth at 1:110m. Circles serve as selection targets for small areas and are unrelated to object coordinates. Region colors retain the other filters when one region is selected.
 
-The [PURSUE releases](https://www.war.gov/ufo/) have not been ingested. For example, [NARA 596347957, page 2](https://catalog.archives.gov/id/596347957) and [a PURSUE report, section 2.3](https://www.war.gov/medialink/ufo/release_1/255_413270_ufo%27s_and_defense_what_should_we_prepare_for.pdf#page=19) both cover Tehran in September 1976. They are separate documents. No cross-collection file deduplication is claimed.
+The [PURSUE releases](https://www.war.gov/ufo/) joined the atlas in v0.3.0. For example, [NARA 596347957, page 2](https://catalog.archives.gov/id/596347957) and [a PURSUE report, section 2.3](https://www.war.gov/medialink/ufo/release_1/255_413270_ufo%27s_and_defense_what_should_we_prepare_for.pdf#page=19) both cover Tehran in September 1976. They are separate documents. The combined atlas retains both.
 
 ### Rebuild GitHub Pages
 

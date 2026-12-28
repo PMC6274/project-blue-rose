@@ -169,7 +169,9 @@ def dashboard(path, docs, reports):
     html = (ASSETS / "explorer.html").read_text(encoding="utf-8")
     payload = json.dumps(
         {
-            "docs": indexed_documents(docs, reports),
+            "docs": docs
+            if docs and "canonical" in docs[0]
+            else indexed_documents(docs, reports),
             "reports": reports,
             "terms": list(TERMS),
             "topo": TOPO,
