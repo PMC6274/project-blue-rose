@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="logo-title">
+<title id="logo-title">Project Blue Rose — a blue rose conceals half the face of a Grey</title>
+<circle cx="128" cy="128" r="126" fill="#e4f3ff"/>
+<!-- A curious Grey peeking around the bloom -->
+<path d="M137 33C76 24 27 65 29 124C30 164 58 182 82 205Q102 224 126 223Q158 221 177 189L187 79Z" fill="#afc6d6" stroke="#25446c" stroke-width="5"/>
+<path d="M128 35C67 30 32 77 32 120C34 158 69 187 95 200Q113 209 135 205L150 114Z" fill="#d7e4ea"/>
+<ellipse cx="69" cy="86" rx="20" ry="9" transform="rotate(-40 69 86)" fill="#f3faff"/>
+<g transform="translate(-5 -2)">
+<ellipse cx="81" cy="133" rx="26" ry="32" transform="rotate(-18 81 133)" fill="#203958"/>
+<ellipse cx="85" cy="147" rx="17" ry="12" fill="#456c98"/>
+<circle cx="73" cy="119" r="10" fill="#fff"/>
+<circle cx="91" cy="137" r="5" fill="#fff"/>
+<ellipse cx="75" cy="170" rx="12" ry="6" fill="#f1acac"/>
+</g>
+<path d="M95 180Q108 195 123 181" fill="none" stroke="#294567" stroke-width="5" stroke-linecap="round"/>
+<!-- The stem and two folded leaves -->
+<g stroke="#234882" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#4ea1ad" d="M128 230V119L145 133Z"/>
+<path fill="#55a6b6" d="M134 217Q135 167 206 162Q197 208 134 217Z"/>
+<path fill="none" d="M134 217Q161 190 177 184"/>
+<!-- Outer petals -->
+<path fill="#70baff" d="M127 164Q104 143 111 116Q91 82 116 60Q121 27 149 31Q182 12 201 48Q238 52 228 96Q245 120 213 139Q196 168 161 159Q146 171 127 164Z"/>
+<path fill="#80d9ff" d="M116 60Q121 27 149 31Q177 16 190 42Q161 37 147 60Q129 54 116 60Z"/>
+<path fill="#3774de" d="M111 116Q124 145 174 126L199 104Q219 97 228 96Q245 123 213 139Q189 149 165 149Q147 171 127 164Q104 143 111 116Z"/>
+<path fill="#57a6ff" d="M127 164Q165 163 179 118Q200 78 222 78Q227 109 204 131Q178 168 127 164Z"/>
+<path fill="#5cbcff" d="M116 60Q146 44 179 81Q193 104 179 118Q180 99 145 93Q122 89 116 60Z"/>
+<path fill="#559afa" d="M111 116Q105 89 126 80Q132 91 152 95Q171 106 169 130Q126 146 111 116Z"/>
+<path fill="#83d8ff" d="M146 59Q164 34 201 48Q215 60 204 91L179 118Q189 81 146 59Z"/>
+<path fill="#4b92f6" d="M134 83Q146 56 175 62Q203 69 182 105Q171 114 154 98Q137 96 134 83Z"/>
+<path fill="none" d="M150 93Q139 72 166 73Q190 75 178 92Q167 101 160 86L167 84"/>
+</g></svg>

@@ -42,18 +42,18 @@ circle{cursor:pointer;stroke:#412e20;stroke-width:.9;fill:#ffb448;fill-opacity:.
 th,td{text-align:left;vertical-align:top;border-bottom:1px solid #e5e9f1;padding:11px 8px}th{color:var(--muted);font-size:12px;background:#f7f9fb;white-space:nowrap}
 td:first-child{white-space:nowrap}.flag{color:#a44500;font-size:12px}footer{font-size:12px;margin-top:18px}
 dialog{max-width:min(94%,620px);color:#182d46;border:0;border-radius:12px;padding:26px}dialog::backdrop{background:#0c223a99}
-dialog p{margin:14px 0}pre{white-space:pre-wrap;font-size:10px}
+dialog p{margin:14px 0}summary{cursor:pointer;color:#1752ce;font-weight:600}details{padding:9px 0;border-top:1px solid #dae6f1}pre{white-space:pre-wrap;font-size:10px}
 #tip{display:none;position:fixed;pointer-events:none;background:#fff;color:#15263f;border:1px solid #ced7e3;padding:8px 12px;border-radius:7px;box-shadow:0 4px 16px #08193633;z-index:6;max-width:230px}
 .stats{margin:0 0 16px;gap:18px}.stats b{font-size:21px;margin-right:5px;letter-spacing:-.7px}.stats span{color:var(--muted);font-size:13px}
 .stats span b{color:#15263f}.stats .link{font-size:13px}.dot{color:#f5ae42}.bar:disabled{opacity:1;color:#6c7b90}
 [hidden]{display:none!important}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr;grid-template-rows:auto}nav{gap:14px}.controls select,.controls input{max-width:46%}}
-@media(max-width:625px){.stack{grid-template-columns:1fr}nav{gap:16px;padding:12px 0 6px}nav b{width:100%;margin:0}main{padding:19px 0}nav button{font-size:13px}nav small{display:none}.panel{padding:14px}.mapbox{min-height:210px}.controls{gap:6px}.controls select,.controls input{flex:1 1 44%;min-width:0;max-width:100%;padding:8px}.stats{gap:9px}.stats b{font-size:17px}.stats .push{margin:0}.year{gap:2px}.map .row{gap:8px}.table{padding:13px}.map h2{font-size:16px}h1{font-size:26px}header .push{margin-left:0}.legend span{width:20px}}
+@media(max-width:625px){.stack{grid-template-columns:1fr}nav{gap:16px;padding:12px 0 6px}nav b{width:100%;margin:0}nav{gap:9px}nav button{font-size:12px!important}main{padding:19px 0}nav button{font-size:13px}nav small{display:none}.panel{padding:14px}.mapbox{min-height:210px}.controls{gap:6px}.controls select,.controls input{flex:1 1 44%;min-width:0;max-width:100%;padding:8px}.stats{gap:9px}.stats b{font-size:17px}.stats .push{margin:0}.year{gap:2px}.map .row{gap:8px}.table{padding:13px}.map h2{font-size:16px}h1{font-size:26px}header .push{margin-left:0}.legend span{width:20px}}
 </style></head>
 <body><header><nav>
-<b><svg width="37" height="37" viewBox="-24 -24 48 48" aria-hidden="true"><g fill="none" stroke="#1f5bdd" stroke-width="2"><path id="petal" d="M0 0C-23-10-5-30 5-17Q12-9 0 0Z"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></g><circle style="stroke:white;cursor:default;fill:#133998" r="5"/></svg>Project Blue Rose</b>
+<b><img src="data:image/svg+xml;base64,__LOGO__" alt="" width="45" height="45">Project Blue Rose</b>
 <button id="faa" class="on">FAA reports</button><button id="lib">PDF library</button>
-<button class="push" id="guide">Methods &amp; sources</button><small>v0.2.0</small>
+<button id="case" class="push">Aurora case</button><button id="guide">Methods &amp; sources</button><small>v0.2.0</small>
 </nav></header>
 <main>
 <div class="row spread"><div><div class="eyebrow">National Archives &nbsp; / &nbsp; Record Group 615</div>
@@ -66,6 +66,18 @@ dialog p{margin:14px 0}pre{white-space:pre-wrap;font-size:10px}
 <div class="row"><small id="paging"></small><button class="push" id="prev">Previous</button><button id="next">Next</button></div></section>
 <footer>Project Blue Rose · Independent analysis of U.S. National Archives metadata and documents. Counts represent records, not unique events. <a href="https://github.com/PMC6274/project-blue-rose">Code and data ↗</a></footer>
 </main><div id="tip"></div>
+<dialog id="aurora">
+<div class="row spread"><div class="eyebrow">Case study · Aurora, Texas</div><button onclick="this.closest('dialog').close()">Close</button></div>
+<h2>What does the archive say about the “alien grave”?</h2>
+<p>The <a href="https://atlas.thc.texas.gov/Details/5497000240">1976 Texas historical marker</a> records a local legend that a pilot was buried after a supposed crash in 1897. Can we find independent support for the burial in our v0.2.0 collection?</p>
+<p><b>705 PDFs · 9,435 pages · No corroborating match found</b></p>
+<p>Open each search to see what the text actually referred to.</p>
+<details open><summary>“Aurora” · 1 page</summary><p>A list of rail destinations near Chicago. The surrounding place names matter. <a href="https://catalog.archives.gov/id/659965382">Air Force, p. 351 ↗</a></p></details>
+<details><summary>Burial vocabulary · 9 pages</summary><p>Four surname matches, two references to severe damage, one metaphor, one cable installation and one scanning error. On <a href="https://catalog.archives.gov/id/659965380">page 181</a> a personnel form says GRADE. OCR read it as Graves.</p></details>
+<details><summary>“Alien bodies” · 6 pages</summary><p>Two documents discuss claims about Roswell, New Mexico. A reference to another story cannot establish an Aurora burial. <a href="https://catalog.archives.gov/id/499915937">Historical review, pp. 21–22 ↗</a></p></details>
+<details><summary>“Alien grave”, “alien burial” or “alien cemetery” · 0 pages</summary><p>Other wording, incomplete holdings and OCR errors can hide relevant records. A search with no matches cannot settle what happened in 1897.</p></details>
+<p><a href="https://github.com/PMC6274/project-blue-rose/blob/main/examples/aurora.md">Read the page-by-page review and rerun the queries ↗</a></p>
+</dialog>
 <dialog id="methods"><div class="row spread"><h2>Reading the atlas</h2><button onclick="this.closest('dialog').close()">Close</button></div>
 <p>Each FAA row represents one report. Multiple documents may describe one event. Dates and areas come from NARA descriptions. Conflicts mark a different date in the title. Time coverage varies, so counts cannot measure incident rates.</p>
 <p>The state view uses the reported area, including Washington, DC. Missing or out-of-coverage areas stay in the table. Alaska and Hawaii are inset. The points view uses only Washington Operations Center forms. Both fields say “Latitude”. Treating the second as longitude is an inference. Markers are approximate report references, never verified object positions. Some fall offshore or outside the projection. Nearby points can overlap.</p>
@@ -205,6 +217,7 @@ $("charts").onpointermove=e=>{
 };
 $("charts").onpointerleave=()=>$("tip").style.display="none";
 $("lib").onclick=()=>{library=true;f={};render()};$("faa").onclick=()=>{library=false;f={};render()};
+$("case").onclick=()=>$("aurora").showModal();
 $("guide").onclick=()=>$("methods").showModal();
 $("download").onclick=()=>{
  const keys=Object.keys(selected[0]);

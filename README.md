@@ -1,4 +1,12 @@
+<img align="right" src="bluerose/assets/blue-rose.svg" width="148" alt="A smiling Grey peeking out from behind a blue rose">
+
 # Project Blue Rose
+
+The name *Blue Rose* came to the project's founder in a dream.
+
+A rose is familiar. Make it blue, and you look twice. That second look is where our UFO research begins. The Grey peeking out from behind the petals is a playful nod to the stories people tell about the unknown. The archive is where we check those stories, one page at a time.
+
+**[Try a case study · The alien grave of Aurora, Texas](examples/aurora.md)**
 
 [Offline dashboard](https://github.com/PMC6274/project-blue-rose/releases/download/v0.2.0/explorer.html) · [Research guide](RESEARCH.md) · [Catalog v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [SQL examples](analysis.sql)
 

@@ -1,5 +1,6 @@
 """Keep full page text local. Publish only metadata, term flags and quality checks."""
 
+import base64
 import csv
 import json
 import re
@@ -170,6 +171,8 @@ def dashboard(path, docs, reports):
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", "\\u003c")
+    logo = base64.b64encode((ASSETS / "blue-rose.svg").read_bytes()).decode("ascii")
+    html = html.replace("__LOGO__", logo)
     html = html.replace("__US_LICENSE__", (ASSETS / "US-ATLAS-LICENSE").read_text())
     path.write_text(
         html.replace("__PAYLOAD__", payload), encoding="utf-8", newline="\n"
