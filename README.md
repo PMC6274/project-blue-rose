@@ -9,7 +9,7 @@
 
 **[Open the interactive atlas](https://pmc6274.github.io/project-blue-rose/)** · [FAA reports](https://pmc6274.github.io/project-blue-rose/#faa) · [PDF library](https://pmc6274.github.io/project-blue-rose/#library)
 
-**[Try a case study · The alien grave of Aurora, Texas](examples/aurora.md)**
+**[Case studies](https://pmc6274.github.io/project-blue-rose/cases.html)** · [Roswell, New Mexico](https://pmc6274.github.io/project-blue-rose/cases.html#roswell) · [Gemini 7](https://pmc6274.github.io/project-blue-rose/cases.html#gemini) · [Washington radar](https://pmc6274.github.io/project-blue-rose/cases.html#radar) · [Go Fast](https://pmc6274.github.io/project-blue-rose/cases.html#gofast) · [Aguadilla](https://pmc6274.github.io/project-blue-rose/cases.html#aguadilla)
 
 [Offline dashboard](https://github.com/PMC6274/project-blue-rose/releases/download/v0.3.0/explorer.html) · [Research guide](RESEARCH.md) · [Catalog v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [SQL examples](analysis.sql)
 
