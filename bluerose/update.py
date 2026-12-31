@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 from . import catalog, download, pursue, raw
 from .release import digest
 
-WAR = "https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv"
+WAR = pursue.CATALOG_URL
 BASE = raw.MANIFEST.with_name("baseline.json")
 ERRORS = (OSError, ValueError, KeyError, TypeError, csv.Error)
 

@@ -28,7 +28,7 @@ The command runs once. For unattended checks, schedule it with cron or a task sc
 
 - The [NARA bulk page](https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download) supplies electronic series IDs. We read the public JSON exports, including newly listed series, and use the object URLs they provide. A series missing from the current listing is still checked if it belongs to the baseline.
 - The [PURSUE CSV](https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv) supplies document and image links plus DVIDS IDs. Video and audio come from the MP4 resource on the corresponding DVIDS page, including its designated CDN.
-- Both `download-all` and `update` in v0.4.1 use official distribution channels. A refusal such as HTTP 403 is reported. Rerun later to retry. There is no automatic fallback to an unofficial mirror. The historical v0.4.0 manifest and the separate v0.3 research import pipeline used a third-party mirror for PURSUE PDFs and images.
+- Both `download-all` and `update` in v0.4.1 use official distribution channels. A refusal such as HTTP 403 is reported. Rerun later to retry. The downloader does not switch providers. The research importer also uses the official CSV and document links. All 416 PDFs and 30 images matched the files served by war.gov in our [verification audit](https://github.com/PMC6274/project-blue-rose/releases/download/v0.4.1/war-verification.csv).
 
 ## How incremental downloads work
 

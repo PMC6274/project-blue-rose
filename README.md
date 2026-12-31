@@ -11,7 +11,7 @@
 
 **[Case studies](https://pmc6274.github.io/project-blue-rose/cases.html)** · [Roswell, New Mexico](https://pmc6274.github.io/project-blue-rose/cases.html#roswell) · [Gemini 7](https://pmc6274.github.io/project-blue-rose/cases.html#gemini) · [Washington radar](https://pmc6274.github.io/project-blue-rose/cases.html#radar) · [Go Fast](https://pmc6274.github.io/project-blue-rose/cases.html#gofast) · [Aguadilla](https://pmc6274.github.io/project-blue-rose/cases.html#aguadilla)
 
-[Offline dashboard](https://github.com/PMC6274/project-blue-rose/releases/download/v0.3.0/explorer.html) · [Research guide](RESEARCH.md) · [Catalog v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [SQL examples](analysis.sql)
+[Rebuild the dashboard](RESEARCH.md#rebuild-github-pages) · [Research guide](RESEARCH.md) · [Catalog v0.1.0](https://github.com/PMC6274/project-blue-rose/releases/tag/v0.1.0) · [Dataset guide](DATASET.md) · [SQL examples](analysis.sql)
 
 Explore U.S. government UAP records using cleaned tables, a local SQLite database and a selective Python downloader. No API keys or hosted services required.
 

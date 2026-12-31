@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-from bluerose.pursue import PDF_BASE, assets
+from bluerose.pursue import assets
 from bluerose.raw import MANIFEST
 
 ROOT = Path("data/media")
@@ -25,7 +25,7 @@ def discovery():
             ext = Path(d["source_url"]).suffix
             yield (
                 uid,
-                PDF_BASE.rsplit("/", 1)[0] + "/image/" + d["id"] + ext,
+                d["source_url"],
                 ext,
                 d["size_bytes"],
                 d["sha256"],

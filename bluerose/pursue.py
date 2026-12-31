@@ -6,47 +6,24 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote, urlsplit
 
-import requests
-
 from .download import transfer, validate
+from .raw import MANIFEST
 from .release import digest
 
-TRACKER = "https://pursueufotracker.com"
-PDF_BASE = "https://pub-c14c36c6732148afa338874dcc751be7.r2.dev/pdf"
-INPUTS = {
-    "index.csv": (
-        TRACKER + "/data/uap-data.csv",
-        "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52",
-    ),
-    "verify.json": (
-        TRACKER + "/generated/verification-manifest.json",
-        "300cdc96fe83ebaabc9f59cc1c3a24f951bb51199e402febbdc8d16861baaa84",
-    ),
-    "files.json": (
-        TRACKER + "/api/files.json",
-        "29c35bf4720e3e9c92658fd773e5a84978604bd1d3990715d5c2fc97a9079fce",
-    ),
-}
+CATALOG_URL = "https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv"
+CATALOG_SHA256 = "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52"
 
 
 def inputs(root, offline=False):
-    root.mkdir(exist_ok=True, parents=True)
-    for name, (url, sha) in INPUTS.items():
-        target = root / name
-        if not target.exists() and not offline:
-            tmp = target.with_suffix(".tmp")
-            with requests.get(url, stream=True, timeout=(10, 60)) as response:
-                response.raise_for_status()
-                with tmp.open("wb") as out:
-                    for chunk in response.iter_content(262144):
-                        out.write(chunk)
-            if digest(tmp) != sha:
-                raise ValueError(
-                    f"{name} snapshot changed. Use the pinned v0.3.0 inputs."
-                )
-            tmp.replace(target)
-        if digest(target) != sha:
-            raise ValueError(f"{name} failed the snapshot check")
+    target = root / "index.csv"
+    if not target.exists() and not offline:
+        stage = root / "pending" / "index.csv"
+        transfer(CATALOG_URL, stage)
+        if digest(stage) != CATALOG_SHA256:
+            raise ValueError("Official CSV changed. Use update for newer releases.")
+        stage.replace(target)
+    if digest(target) != CATALOG_SHA256:
+        raise ValueError("PURSUE catalog differs from the releases 01–09 snapshot")
 
 
 def read_csv(path):
@@ -59,18 +36,32 @@ def key(url):
 
 
 def assets(root):
-    kinds = {
-        d["id"]: d["type"]
-        for d in json.loads((root / "files.json").read_bytes())["files"]
+    """Join official CSV entries to the same checksums used by download-all."""
+    files = {
+        key(d["url"]): d
+        for d in json.loads(MANIFEST.read_bytes())
+        if d["url"].startswith("https://www.war.gov/medialink/")
     }
-    ledger = json.loads((root / "verify.json").read_bytes())
-    for d in ledger:
-        if not re.fullmatch("[a-z0-9-]+", d["id"]) or not re.fullmatch(
-            "[a-f0-9]{64}", d["sha256"]
-        ):
-            raise ValueError("Invalid manifest ID or digest")
-        d["kind"] = kinds[d["id"]]
-    return ledger
+    records = []
+    for row in read_csv(root / "index.csv"):
+        kind = {"PDF": "pdf", "IMG": "image"}.get(row["Type"].strip())
+        if not kind:
+            continue
+        link = row["PDF | Image Link"].strip()
+        d = files.pop(key(link), None)
+        if not d or link != d["url"] or not re.fullmatch("[a-f0-9]{64}", d["sha256"]):
+            raise ValueError(f"Unverified PURSUE link: {link}")
+        records.append(
+            {
+                "kind": kind,
+                "source_url": link,
+                "sha256": d["sha256"],
+                "size_bytes": d["bytes"],
+            }
+        )
+    if files:
+        raise ValueError("Incomplete official PURSUE catalog")
+    return records
 
 
 def verify_pdf(path, asset):
@@ -84,8 +75,8 @@ def fetch_pdf(root, d):
     if path.exists():
         verify_pdf(path, d)
         return "cached"
-    stage = root / "pending" / (d["id"] + ".pdf")
-    transfer(f"{PDF_BASE}/{d['id']}.pdf", stage, d["size_bytes"])
+    stage = root / "pending" / (d["sha256"] + ".pdf")
+    transfer(d["source_url"], stage, d["size_bytes"])
     verify_pdf(stage, d)
     path.parent.mkdir(parents=True, exist_ok=True)
     stage.replace(path)
@@ -100,7 +91,7 @@ def fetch(root, workers=3):
         try:
             return fetch_pdf(root, d)
         except (ValueError, OSError) as e:
-            print("FAILED", d["id"], str(e)[:130], flush=True)
+            print("FAILED", d["source_url"], str(e)[:130], flush=True)
             return "failed"
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
