@@ -8,7 +8,7 @@
   </pattern>
   <mask id="ink"><rect x="-524" y="-524" width="1048" height="1048" fill="url(#grain)"/></mask>
 </defs>
-<rect x="-524" y="-524" width="1048" height="1048" fill="#000"/>
+
 <g id="portrait" transform="translate(0 -9)">
   <path fill="#dfded9" d="M0 -450C-205 -450 -379 -302 -379 -92C-379 120 -206 364 -30 443Q0 457 30 443C206 364 379 120 379 -92C379 -302 205 -450 0 -450Z"/>
   <path d="M-291 -67C-143 -80 -32 34 -45 177C-190 191 -303 82 -291 -67Z"/>

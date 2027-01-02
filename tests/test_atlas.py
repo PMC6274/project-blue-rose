@@ -37,6 +37,7 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(render(transparent=True), logo)
         self.assertIsNone(ElementTree.fromstring(logo).find("{*}rect"))
         self.assertEqual(render(), (ASSETS / "blue-rose.svg").read_text())
+        self.assertEqual(render(), logo)
 
     def test_public_snapshot(self):
         html = (Path(__file__).resolve().parents[1] / "docs/index.html").read_text()

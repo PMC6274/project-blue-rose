@@ -89,7 +89,7 @@ def grain() -> str:
     )
 
 
-def render(*, transparent=False) -> str:
+def render(*, transparent=True) -> str:
     background = (
         ""
         if transparent

@@ -129,7 +129,7 @@ The downloader records local hashes for change detection. They are not governmen
 
 ## Logo
 
-Run `python tools/generate_logo.py` to regenerate the [black-background logo](bluerose/assets/blue-rose.svg) and [transparent web logo](bluerose/assets/blue-rose-web.svg). The [generator](tools/generate_logo.py) draws the portrait, rose, lettering and ink texture using only the Python standard library.
+Run `python tools/generate_logo.py` to regenerate the [transparent README logo](bluerose/assets/blue-rose.svg) and [transparent web logo](bluerose/assets/blue-rose-web.svg). The [generator](tools/generate_logo.py) draws the portrait, rose, lettering and ink texture using only the Python standard library.
 
 ## Credits
 
